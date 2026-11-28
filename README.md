@@ -81,7 +81,7 @@ Two short scripts record the same events with standard tools only:
 
 | Directory | Content |
 |---|---|
-| `test/compare` | One scripted SSH session on FreeBSD, recorded by the module, by audit and by DTrace |
+| `test/compare` | Two runs of one scripted SSH session on FreeBSD: `run1` recorded by the module, by audit and by DTrace together, `run2` by audit and DTrace (no module log). `compare.py` (output `result.txt`) sets the module's lines of `run1` beside the DTrace and audit records of `run2`; `match.py` compares within `run1` |
 | `test/vuln` | A deliberately vulnerable service on FreeBSD, with one and with three attackers |
 | `test/lxc` | The same scenes in a Linux container, recorded by bpftrace and by auditd |
 | `test/perf` | Cost of recording |

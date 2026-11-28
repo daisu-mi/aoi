@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
-"""Compare what honey.ko, audit and DTrace recorded for the same session."""
+"""Compare what honey.ko, audit and DTrace recorded for the scripted session.
+Note: this summary (output: result.txt) joins two runs of the same script.
+The module's lines are read from run1/honey.log, in the interval of run1;
+the DTrace and audit records are read from run2/dtrace.log and
+run2/audit.log, in the interval of run2.  run2 has no module log, and
+whether the module was loaded in it is not recorded.  The numbers of
+result.txt are therefore not counts of one session: for example the DTrace
+log of run1, which all three tools recorded, holds 298 terminal input
+records and no read or write record, against 149, 719 and 47 in run2.
+match.py compares within run1 only."""
 import re, calendar, time, collections
 T0, T1 = map(int, open('run1/interval.txt').read().split())
 U0, U1 = map(int, open('run2/interval.txt').read().split())
