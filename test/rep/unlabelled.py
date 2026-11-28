@@ -10,7 +10,7 @@ the tracer gave a nonzero address.  This script counts the rest.
 
 Which processes are the container's:
   tracer   every line of bt1.log.  ../lxc/honey.bt prints a line only for a
-           process whose PID namespace is not the host's, so the file holds
+           process whose PID namespace for future children is not the host's, so the file holds
            container processes only; no further filter is applied.
   auditd   an event of the interval (t1a <= t <= t1b, as in ../lxc/match.py)
            whose SYSCALL record has a user identifier in the range the

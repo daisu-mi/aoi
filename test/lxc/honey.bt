@@ -1,7 +1,7 @@
 #!/usr/bin/env bpftrace
 /*
  * What honey.ko records, for processes inside containers, with bpftrace only.
- * A process is "inside" when its PID namespace is not the host's (4026531836).
+ * A process is "inside" when the PID namespace for its future children (pid_ns_for_children) is not the host's (4026531836).
  * An exiting process has no namespaces left and is skipped.
  * Line: time,peer,event,pid,uid,command,detail
  */
