@@ -1,0 +1,17 @@
+# Read on 29 November 2026 (after the repeated runs of 23 November); nothing was changed on the machines.
+== FreeBSD guest: /root/honey (the harness loads /root/honey/honey.ko)
+Sat Nov 28 19:25:29 UTC 2026
+-rw-r--r--  1 root wheel    61 2026-11-22 20:24:41 UTC Makefile
+-rw-r--r--  1 root wheel 42773 2026-11-22 20:24:41 UTC honey.c
+-rw-r--r--  1 root wheel 54416 2026-11-22 20:24:42 UTC honey.ko
+SHA256 (honey.c) = 081b162a26e2364994ae770c37ef7506fc720e15c596e6bf00e9cd46f31595c6
+SHA256 (honey.ko) = 988ff0edb8e16fe6a97f765e6b8089b58dc18f52f741266dc01b527eb8c30396
+== Linux guest: /tmp/honey.bt (the harness runs this copy)
+Sat Nov 28 19:25:56 UTC 2026
+up since (UTC): 2026-11-21 05:19:39
+-rw-rw-r-- 1 ubuntu ubuntu 3114 2026-11-23 08:00:37.029570355 +0000 /tmp/honey.bt
+acd019a4a4547761c4b842e05f1a9fd46737ecc6d47e55a5c37bfe1d055368b2  /tmp/honey.bt
+== Repository, for comparison
+freebsd/honey.c at HEAD: 081b162a26e2364994ae770c37ef7506fc720e15c596e6bf00e9cd46f31595c6
+test/lxc/honey.bt at commit 459fc18: acd019a4a4547761c4b842e05f1a9fd46737ecc6d47e55a5c37bfe1d055368b2
+test/lxc/honey.bt at HEAD (one comment line changed in 87ed719): 9ead2b50f06ec590c8bb29303c52cb398e984401a153eab8382c8727836b7d87

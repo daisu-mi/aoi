@@ -245,6 +245,14 @@ facts; this list says which stored file each comes from.
 
 ### What the records do not hold
 
+- *Which build of the recorder the repeated scenes loaded.* The FreeBSD
+  harness loads a module file that was already on the test machine
+  (`/root/honey/honey.ko`), and the Linux harness runs a script copy that was
+  already there (`/tmp/honey.bt`); no checksum of either was stored with the
+  runs. A reading of 29 November 2026
+  (`config-read-after-the-fact/recorder-files-read-2026-11-29.txt`) found the
+  module source and the script on the machines equal to the released ones,
+  with file times earlier than the runs.
 - the configuration of the Linux container and of the audit daemons as they
   were at the time of the runs (only the reading of 2026-11-27 exists);
 - the commands that created the container and started its service, and the

@@ -9,6 +9,7 @@ between the experiments and this reading. Nothing here was saved at run time.
 | File | What it holds |
 |---|---|
 | `freebsd/audit-config.txt` | FreeBSD test machine: line counts of the four files under `/etc/security/`, the lines of `audit_control`, the line of `audit_user`, `uname -a`, the date |
+| `recorder-files-read-2026-11-29.txt` | Both test machines, read on 29 November 2026: file times and SHA-256 of the module source and module file that the FreeBSD harness loads (`/root/honey`), and of the script copy that the Linux harness runs (`/tmp/honey.bt`), with the repository checksums for comparison. The source and the script equal the released ones (the script as of commit `459fc18`, before a comment line was corrected), and their file times are earlier than the repeated runs of 23 November. This is a reading after the runs; no checksum was taken at the runs, and none of a loaded module image. |
 | `linux/audit-and-container-config.txt` | Linux test machine: the date, `uname -a`, `/etc/audit/auditd.conf`, the listing and content of `/etc/audit/rules.d`, `/etc/audit/audit.rules`, the config file of the LXC container `hp` (`/var/lib/lxc/hp/config`), and the versions of bpftrace, LXC and the packages `auditd`, `bpftrace`, `lxc` |
 
 ## What the harness set at run time, and what is only known from this reading
