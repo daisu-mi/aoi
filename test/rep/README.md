@@ -109,8 +109,8 @@ on each of its ten repetitions (`results-freebsd-first-series.txt`) gives full
 agreement between the tools within every run and 24 of 24 marked executions
 with the right address; four runs (05, 06, 08, 09) have 13 executions and two
 of them (05, 08) have 264 opens in the login scene, against 12 and 259 in the
-second series, and in one further run the repeat without the module ran 13
-executions.
+second series, and the repeat without the module ran 13 executions in two
+runs (05 and 10).
 
 ## Written afterwards, not a record of the runs
 
@@ -165,6 +165,11 @@ container, an SSH server that accepts `root` with the key `~/.ssh/id_hp` of
 the test machine's user (`../lxc/session.sh`) and a user `foo` whose
 password the login scene changes; how these were set up was not saved.
 
+In the stored audit logs (`linux/NN/audit.log`) the system call records of
+the container's processes (user identifiers in the mapped range) carry audit
+session number 176 in all ten runs, and those of the harness's processes
+another number in each run (177, 179, ..., 195).
+
 ### Nmap option lines
 
 The scans are in the repository of the fingerprinting module (aod). The
@@ -182,6 +187,11 @@ with their outputs. That repository's notes give them as follows:
 
 Every stored output shows which ports were found open and closed (22 and 23;
 135 and 23 for the Windows reference), and names Nmap 7.98 in its first line.
+
+A later series, the rescan of 28 November 2026 (aod
+`test/results/rescan-2026-11-28/`), stores the Nmap command and the settings
+read on the target at the top of every output file, and the checksums of the
+module sources in its `environment.txt`.
 
 ### Where the facts of the test environment come from
 
@@ -242,6 +252,7 @@ facts; this list says which stored file each comes from.
 - the commands of the two Linux timing workloads and of the FreeBSD loop of
   20 passes (`../perf/w2x20.txt`);
 - the command lines of the ten-scan and IPv6 scan series, the module revisions
-  at each scan series, and the Nmap database file itself;
+  at each scan series before the rescan of 28 November 2026 (aod
+  `test/results/rescan-2026-11-28/`), and the Nmap database file itself;
 - what the system log and the login accounting held about the connections of
   the repeated runs.

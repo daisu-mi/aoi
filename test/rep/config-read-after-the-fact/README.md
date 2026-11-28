@@ -43,6 +43,6 @@ Known only from this later reading (not recorded at run time):
 
 Not in this directory and not stored elsewhere in the repository: the files
 included by the container's config (`/usr/share/lxc/config/common.conf`,
-`userns.conf`, `/etc/lxc/default.conf`), the command that started the
-vulnerable service in the container, the helper scripts behind `VMDIR`, and
-the sizes of the virtual machines.
+`userns.conf`, `/etc/lxc/default.conf`), and the command that started the
+vulnerable service in the container. The helper scripts behind `VMDIR` are
+in `../helpers/`; they hold the sizes of the virtual machines.
