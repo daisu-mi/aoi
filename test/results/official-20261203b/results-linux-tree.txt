@@ -1,0 +1,12 @@
+# command (in test/rep of the output directory): sh -c for d in linux/[0-9][0-9]; do printf "%s " $d; python3 tree.py $d; done
+# made: 2026-12-02T22:15:07Z
+linux/01 {"roots": 1, "tree_processes": 8, "tracer_lines": 873, "labelled": 264, "in_tree": 264, "labelled_in_tree": 264, "labelled_outside_tree": 0, "tree_without_label": 0}
+linux/02 {"roots": 1, "tree_processes": 8, "tracer_lines": 815, "labelled": 264, "in_tree": 264, "labelled_in_tree": 264, "labelled_outside_tree": 0, "tree_without_label": 0}
+linux/03 {"roots": 1, "tree_processes": 8, "tracer_lines": 813, "labelled": 264, "in_tree": 264, "labelled_in_tree": 264, "labelled_outside_tree": 0, "tree_without_label": 0}
+linux/04 {"roots": 1, "tree_processes": 8, "tracer_lines": 814, "labelled": 264, "in_tree": 264, "labelled_in_tree": 264, "labelled_outside_tree": 0, "tree_without_label": 0}
+linux/05 {"roots": 1, "tree_processes": 8, "tracer_lines": 796, "labelled": 264, "in_tree": 264, "labelled_in_tree": 264, "labelled_outside_tree": 0, "tree_without_label": 0}
+linux/06 {"roots": 1, "tree_processes": 8, "tracer_lines": 814, "labelled": 264, "in_tree": 264, "labelled_in_tree": 264, "labelled_outside_tree": 0, "tree_without_label": 0}
+linux/07 {"roots": 1, "tree_processes": 8, "tracer_lines": 813, "labelled": 264, "in_tree": 264, "labelled_in_tree": 264, "labelled_outside_tree": 0, "tree_without_label": 0}
+linux/08 {"roots": 1, "tree_processes": 8, "tracer_lines": 794, "labelled": 264, "in_tree": 264, "labelled_in_tree": 264, "labelled_outside_tree": 0, "tree_without_label": 0}
+linux/09 {"roots": 1, "tree_processes": 8, "tracer_lines": 812, "labelled": 264, "in_tree": 264, "labelled_in_tree": 264, "labelled_outside_tree": 0, "tree_without_label": 0}
+linux/10 {"roots": 1, "tree_processes": 8, "tracer_lines": 814, "labelled": 264, "in_tree": 264, "labelled_in_tree": 264, "labelled_outside_tree": 0, "tree_without_label": 0}

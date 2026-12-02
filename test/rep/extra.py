@@ -45,6 +45,14 @@ The matching keys are those of freebsd-rep.py and ../lxc/match.py.
 usage: extra.py freebsd|linux"""
 import re, sys, os, glob, json, calendar, time, collections
 here = os.path.dirname(os.path.abspath(__file__)); which = sys.argv[1]
+def execs(H):
+    """executions of the module's lines H: an "exec" line that is followed by "exec-failed" for the
+    same process and path is the attempt of a failed execve and is not counted (see freebsd-rep.py)"""
+    X = collections.Counter(); last = {}
+    for f in H:
+        if f[2] == 'exec': k = (int(f[3]), f[6].split(' | ')[1]); X[k] += 1; last[f[3]] = (k, f[6].split(' | ')[0])
+        if f[2] == 'exec-failed' and f[3] in last and f[6].rsplit(' errno=', 1)[0] == last[f[3]][1]: X[last.pop(f[3])[0]] -= 1
+    return +X
 def base(p): return p.rstrip('/').split('/')[-1]
 def norm(b): return 'TTY' if b == 'tty' or re.fullmatch(r'\d+', b) else b
 def shared(c): return sum(v for v in c.values() if v > 1)
@@ -62,23 +70,24 @@ def fb(d):
     out['three.audit_jail_records.whole_trail'] = dict(total=sum(whole.values()), subject=dict(whole))
     out['three.audit_jail_records.interval'] = dict(total=sum(inint.values()), subject=dict(inint))
     t0, t1 = map(int, open(d + '/a/interval-ssh.txt').read().split())
-    O = collections.Counter(); X = collections.Counter()
+    O = collections.Counter(); HS = []
     for l in open(d + '/a/honey.log', errors='replace'):
         f = l.rstrip('\n').split(',', 6)
         if len(f) != 7 or not (t0 <= float(f[0]) <= t1 + 1): continue
+        HS.append(f)
         if f[2] in ('open', 'open-failed'):
             O[(int(f[3]), norm(base(re.sub(r' errno=\d+$', '', f[6]).split(' ', 1)[1])), f[2] == 'open')] += 1
-        if f[2] == 'exec': X[(int(f[3]), f[6].split(' | ')[1])] += 1
+    X = execs(HS)
     out['ssh.open_shared_key'] = [shared(O), sum(O.values())]; out['ssh.exec_shared_key'] = [shared(X), sum(X.values())]
     for name, fn in (('ssh', 'interval-ssh.txt'), ('service', 'interval-vuln.txt')):
         t0, t1 = map(int, open(d + '/a/' + fn).read().split())
         H = [f for f in (l.rstrip('\n').split(',', 6) for l in open(d + '/a/honey.log', errors='replace')) if len(f) == 7 and t0 <= float(f[0]) <= t1 + 1]
         lab = [i for i, f in enumerate(H) if f[1] != '-']; un = [i for i, f in enumerate(H) if f[1] == '-']
         out[name + '.module_unlabelled'] = dict(lines=len(H), unlabelled=len(un), before_first_labelled=sum(i < min(lab) for i in un) if lab else len(un))
-    HX = collections.Counter((int(f[3]), f[6].split(' | ')[1]) for f in H if f[2] == 'exec'); AX = collections.Counter()
+    HX = execs(H); AX = collections.Counter()
     for l in open(d + '/a/audit.log', errors='replace'):
         m = re.match(r'header,\d+,\d+,(.*?),\d+,(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat) (\w+) +(\d+) (\d+):(\d+):(\d+) (\d+), \+ (\d+) msec,(.*)', l)
-        if not m or ',zone,j1' not in l or not m.group(1).startswith('execve'): continue
+        if not m or ',zone,j1' not in l or not m.group(1).startswith('execve') or 'return,success' not in l: continue
         t = calendar.timegm((int(m.group(7)), time.strptime(m.group(2), '%b').tm_mon, int(m.group(3)), int(m.group(4)), int(m.group(5)), int(m.group(6)))) + int(m.group(8)) / 1000
         if not (t0 <= t <= t1 + 1): continue
         s = re.search(r'subject,[^,]*,[^,]*,[^,]*,[^,]*,[^,]*,(\d+),', l); a = re.search(r'exec arg,(.*?)(?:,exec env,|,path,)', m.group(9))

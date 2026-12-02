@@ -1,0 +1,42 @@
+# command (in test/rep of the output directory): python3 agg.py linux
+# made: 2026-12-02T22:15:01Z
+linux: 10 repetitions
+  ssh.open.0                         442 (all runs)
+  ssh.open.1                         442 (all runs)
+  ssh.open_match                     441 (all runs)
+  ssh.exec.0                         26 (all runs)
+  ssh.exec.1                         26 (all runs)
+  ssh.exec_match                     26 (all runs)
+  ssh.exec_failed.0                  4 (all runs)
+  ssh.exec_failed.1                  4 (all runs)
+  ssh.exec_failed_match              4 (all runs)
+  ssh.tracer_lines                   min 2628, median 2631.5, max 2963   [2963, 2629, 2629, 2642, 2628, 2641, 2631, 2632, 2638, 2629]
+  ssh.tracer_labelled                733 (all runs)
+  ssh.audit_records                  474 (all runs)
+  ssh.audit_owner                    {'ubuntu': 474} (all runs)
+  ssh.audit_intruder                 0 (all runs)
+  service.open.0                     229 (all runs)
+  service.open.1                     229 (all runs)
+  service.open_match                 229 (all runs)
+  service.exec.0                     9 (all runs)
+  service.exec.1                     9 (all runs)
+  service.exec_match                 9 (all runs)
+  service.exec_failed.0              3 (all runs)
+  service.exec_failed.1              3 (all runs)
+  service.exec_failed_match          3 (all runs)
+  service.tracer_lines               min 794, median 813.5, max 873   [873, 815, 813, 814, 796, 814, 813, 794, 812, 814]
+  service.tracer_labelled            264 (all runs)
+  service.audit_records              242 (all runs)
+  service.audit_owner                {'ubuntu': 242} (all runs)
+  service.audit_intruder             0 (all runs)
+  three.tracer_marks.0               48 (all runs)
+  three.tracer_marks.1               0 (all runs)
+  three.tracer_marks.2               0 (all runs)
+  three.join_marks.0                 24 (all runs)
+  three.join_marks.1                 0 (all runs)
+  three.join_marks.2                 0 (all runs)
+  three.join_assigned.0              min 70, median 75.5, max 77   [75, 76, 74, 77, 77, 70, 74, 76, 71, 76]
+  three.join_assigned.1              min 113, median 118.5, max 120   [118, 119, 117, 120, 120, 113, 117, 119, 114, 119]
+  three.accepts.0                    3 (all runs)
+  three.accepts.1                    3 (all runs)
+  lost                               0 (all runs)

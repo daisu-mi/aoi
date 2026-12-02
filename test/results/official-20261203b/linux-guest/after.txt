@@ -1,0 +1,93 @@
+== date
+2026-12-02T22:14:56Z
+== uname -r
+7.0.0-44-generic
+== who
+== AoD module
+aod_linux              32768  0
+net.ipv4.tcp_emu_kind = 0
+== nf_conntrack lines of lsmod
+3
+== services: enabled at boot, running now
+auditd: disabled, inactive
+lxcfs: disabled, failed
+lxc-net: disabled, inactive
+lxc: disabled, inactive
+== containers
+NAME STATE   AUTOSTART GROUPS IPV4 IPV6 UNPRIVILEGED 
+hp   STOPPED 0         -      -    -    true         
+== auditctl -s
+enabled 1
+failure 1
+pid 0
+rate_limit 0
+backlog_limit 8192
+lost 0
+backlog 0
+backlog_wait_time 60000
+backlog_wait_time_actual 53176
+loginuid_immutable 0 unlocked
+== auditctl -l
+No rules
+== /var/log/audit
+total 344
+drwxr-x---  2 root adm      4096 Dec  2 22:14 .
+drwxrwxr-x 11 root syslog   4096 Dec  1 10:53 ..
+-rw-r-----  1 root adm    343754 Dec  2 22:14 audit.log
+== addresses
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens3             UP             10.0.2.15/24 metric 100 fec0::5054:ff:fea0:d026/64 fe80::5054:ff:fea0:d026/64 
+ens4             UP             10.99.0.22/30 fe80::5054:ff:fea0:d022/64 
+== listening sockets of the test machine
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                                                
+LISTEN 0      4096   127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=489,fd=17))             
+LISTEN 0      4096      127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=489,fd=19))             
+LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=938,fd=3),("systemd",pid=1,fd=108))
+LISTEN 0      4096            [::]:22           [::]:*    users:(("sshd",pid=938,fd=4),("systemd",pid=1,fd=109))
+== /tmp
+total 28
+drwxrwxrwt 12 root   root     260 Dec  2 22:14 .
+drwxr-xr-x 19 root   root    4096 Dec  1 10:53 ..
+drwxrwxrwt  2 root   root      40 Dec  1 10:53 .ICE-unix
+drwxrwxrwt  2 root   root      40 Dec  1 10:53 .X11-unix
+drwxrwxrwt  2 root   root      40 Dec  1 10:53 .XIM-unix
+drwxrwxrwt  2 root   root      40 Dec  1 10:53 .font-unix
+-rw-------  1 ubuntu ubuntu 22283 Dec  1 11:44 .nstat.u1000
+drwxrwxr-x  2 ubuntu ubuntu   100 Dec  2 01:38 conceal-trial
+drwx------  2 root   root      40 Dec  1 10:53 snap-private-tmp
+drwx------  3 root   root      60 Dec  1 10:53 systemd-private-e3359d23b6234e948c89d5c4455485b0-ModemManager.service-jBkdxw
+drwx------  3 root   root      60 Dec  1 10:53 systemd-private-e3359d23b6234e948c89d5c4455485b0-chrony.service-tWxaFi
+drwx------  3 root   root      60 Dec  1 10:53 systemd-private-e3359d23b6234e948c89d5c4455485b0-polkit.service-8DNAK6
+drwx------  3 root   root      60 Dec  1 10:53 systemd-private-e3359d23b6234e948c89d5c4455485b0-systemd-logind.service-SOIAqV
+== processes
+    PID USER                      STARTED COMMAND
+      1 root     Tue Dec  1 10:53:17 2026 /usr/lib/systemd/systemd --switched-root --system --deserialize=56
+    432 root     Tue Dec  1 10:53:22 2026 /usr/lib/systemd/systemd-journald
+    472 root     Tue Dec  1 10:53:22 2026 /usr/sbin/multipathd -d -s
+    489 systemd+ Tue Dec  1 10:53:23 2026 /usr/lib/systemd/systemd-resolved
+    490 root     Tue Dec  1 10:53:23 2026 /usr/lib/systemd/systemd-udevd
+    841 systemd+ Tue Dec  1 10:53:25 2026 /usr/lib/systemd/systemd-networkd
+    892 root     Tue Dec  1 10:53:25 2026 /bin/sh /usr/lib/systemd/scripts/chronyd-starter.sh -n -F 1
+    894 root     Tue Dec  1 10:53:25 2026 /usr/sbin/cron -f -P
+    895 message+ Tue Dec  1 10:53:25 2026 @dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+    905 root     Tue Dec  1 10:53:25 2026 /usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers
+    906 polkitd  Tue Dec  1 10:53:25 2026 /usr/lib/polkit-1/polkitd --no-debug --log-level=notice
+    913 root     Tue Dec  1 10:53:25 2026 /usr/lib/systemd/systemd-logind
+    916 root     Tue Dec  1 10:53:25 2026 /usr/libexec/udisks2/udisksd
+    938 root     Tue Dec  1 10:53:25 2026 sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups
+    942 root     Tue Dec  1 10:53:25 2026 /usr/sbin/agetty --noreset --noclear --issue-file=/etc/issue:/etc/issue.d:/run/issue.d:/usr/lib/issue.d --keep-baud 115200,57600,38400,9600 - vt220
+    958 root     Tue Dec  1 10:53:25 2026 /usr/sbin/agetty --noreset --noclear --issue-file=/etc/issue:/etc/issue.d:/run/issue.d:/usr/lib/issue.d - linux
+    976 _chrony  Tue Dec  1 10:53:26 2026 /usr/sbin/chronyd -n -F 1
+    978 root     Tue Dec  1 10:53:26 2026 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
+    990 _chrony  Tue Dec  1 10:53:26 2026 /usr/sbin/chronyd -n -F 1
+   1015 root     Tue Dec  1 10:53:26 2026 /usr/sbin/ModemManager
+   1023 syslog   Tue Dec  1 10:53:26 2026 /usr/sbin/rsyslogd -n -iNONE
+   1043 root     Tue Dec  1 10:53:26 2026 /usr/libexec/lxc/lxc-monitord --daemon
+ 291807 ubuntu   Wed Dec  2 22:06:25 2026 /usr/lib/systemd/systemd --user
+ 291809 ubuntu   Wed Dec  2 22:06:25 2026 (sd-pam)
+ 299070 root     Wed Dec  2 22:14:52 2026 (udev-worker)
+ 299071 root     Wed Dec  2 22:14:52 2026 (udev-worker)
+ 299171 ubuntu   Wed Dec  2 22:14:56 2026 sshd-session: ubuntu@notty
+ 299172 ubuntu   Wed Dec  2 22:14:56 2026 bash -c echo "== date"; date -u +%Y-%m-%dT%H:%M:%SZ; echo "== uname -r"; uname -r; echo "== who"; who; echo "== AoD module"; lsmod | grep "^aod_linux " || echo "aod_linux is not loaded"; sysctl net.ipv4.tcp_emu_kind 2>&1; echo "== nf_conntrack lines of lsmod"; lsmod | grep -c nf_conntrack; echo "== services: enabled at boot, running now"; for u in auditd lxcfs lxc-net lxc; do echo "$u: $(systemctl is-enabled $u 2>&1), $(systemctl is-active $u 2>&1)"; done; echo "== containers"; sudo lxc-ls -f; echo "== auditctl -s"; sudo auditctl -s; echo "== auditctl -l"; sudo auditctl -l; echo "== /var/log/audit"; sudo ls -la /var/log/audit; echo "== addresses"; ip -br addr; echo "== listening sockets of the test machine"; sudo ss -ltnp; echo "== /tmp"; ls -la /tmp; echo "== processes"; ps -eo pid,user,lstart,args --sort=start_time | grep -v "\]$"
+ 299217 ubuntu   Wed Dec  2 22:14:56 2026 ps -eo pid,user,lstart,args --sort=start_time
+ 299218 ubuntu   Wed Dec  2 22:14:56 2026 grep -v \]$

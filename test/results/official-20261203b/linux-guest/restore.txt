@@ -1,0 +1,14 @@
+# restore, 2026-12-02T22:14:52Z; commands run as root on the Linux test machine:
+-- stop the container hp
+NAME STATE   AUTOSTART GROUPS IPV4 IPV6 UNPRIVILEGED 
+hp   STOPPED 0         -      -    -    true         
+-- addresses of the three-client scene (removed here only if a broken run left them)
+-- tracer (stopped here only if a broken run left it)
+-- audit rules deleted, auditd stopped
+No rules
+-- bridge and lxcfs stopped
+-- the scripts and records in /tmp removed
+auditd: enabled at boot: disabled, now: inactive
+lxcfs: enabled at boot: disabled, now: failed
+lxc-net: enabled at boot: disabled, now: inactive
+lxc: enabled at boot: disabled, now: inactive

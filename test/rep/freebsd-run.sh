@@ -9,7 +9,7 @@ cd "$(dirname "$0")"; V=${VMDIR:?set VMDIR to the directory that holds the ssh h
 O="-i $V/id_vm -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o IdentityAgent=none -o IdentitiesOnly=yes"
 nap(){ python3 -c "import time;time.sleep($1)"; }
 now(){ $S 'date +%s'; }
-login(){ (nap 4; for c in 'id' 'uname -sr' 'cat /etc/hosts > /tmp/jail-mark' 'cat /nonexistent-file' 'sleep 30 & kill $!' 'env SECRET=xyz /bin/echo hello' 'passwd foo'; do echo "$c"; nap 1; done; echo 'foobar!'; nap 1; echo 'foobar!'; nap 1; echo exit) | ssh $O -tt root@$J > $1 2>&1; echo "ssh exit=$?"; }
+login(){ (nap 4; for c in 'id' 'uname -sr' 'cat /etc/hosts > /tmp/jail-mark' 'cat /nonexistent-file' '/etc/hosts' 'sleep 30 & kill $!' 'env SECRET=xyz /bin/echo hello' 'passwd foo'; do echo "$c"; nap 1; done; echo 'foobar!'; nap 1; echo 'foobar!'; nap 1; echo exit) | ssh $O -tt root@$J > $1 2>&1; echo "ssh exit=$?"; }
 get(){ scp -q $O -P 2222 root@127.0.0.1:$1 $2; }
 scp -q $O -P 2222 freebsd-lib.sh ../vuln/vuln.sh ../compare/honey.d root@127.0.0.1:/root/honey/
 for a in 17 18 19; do sudo -n ip addr add 10.99.0.$a/29 dev aodtap0 2>/dev/null; done

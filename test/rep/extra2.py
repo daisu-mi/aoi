@@ -57,12 +57,14 @@ def linux(d):
 def atime(m): return calendar.timegm((int(m.group(7)), time.strptime(m.group(2), '%b').tm_mon, int(m.group(3)), int(m.group(4)), int(m.group(5)), int(m.group(6)))) + int(m.group(8)) / 1000
 HDR = r'header,\d+,\d+,(.*?),\d+,(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat) (\w+) +(\d+) (\d+):(\d+):(\d+) (\d+), \+ (\d+) msec,(.*)'
 def f_honey(fn, t0, t1):
-    sigs = []; execs = []; n = 0; O = collections.Counter()
+    sigs = []; execs = []; n = 0; O = collections.Counter(); last = {}
     for i, l in enumerate(open(fn, errors='replace')):
         f = l.rstrip('\n').split(',', 6)
         if len(f) != 7 or not (t0 <= float(f[0]) <= t1 + 1): continue
+        # an "exec" line followed by "exec-failed" for the same process and path is a failed attempt, not an execution
+        if f[2] == 'exec-failed' and last.get(f[3]) == f[6].rsplit(' errno=', 1)[0]: n -= 1; del last[f[3]]
         if f[2] == 'exec':
-            n += 1
+            n += 1; last[f[3]] = f[6].split(' | ')[0]
             if f[6].split(' | ')[1] == 'sleep 30': execs.append((float(f[0]), i, int(f[3])))
         if f[2] == 'signal':
             m = re.match(r'15 to (\d+) (\S+)', f[6])
@@ -93,7 +95,7 @@ def f_audit(fn, t0, t1):
         if not (t0 <= t <= t1 + 1): continue
         s = re.search(r'subject,[^,]*,[^,]*,[^,]*,[^,]*,[^,]*,(\d+),', l); pid = int(s.group(1))
         ev = m.group(1); rest = m.group(9)
-        if ev.startswith('execve'):
+        if ev.startswith('execve') and 'return,success' in l:
             n += 1
             a = re.search(r'exec arg,(.*?)(?:,exec env,|,path,)', rest)
             if a and a.group(1).replace(',', ' ') == 'sleep 30': execs.append((t, i, pid))

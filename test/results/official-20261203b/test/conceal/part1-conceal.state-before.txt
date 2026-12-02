@@ -1,0 +1,33 @@
+# command: /home/user/aod-kld/vm/ssh-target.sh 'sh /root/honey/part1-conceal.sh' > part1-conceal.txt 2>&1
+# state read before the script:
+2026-12-02T22:04:59Z
+FreeBSD aod-target 15.1-RELEASE-p7 FreeBSD 15.1-RELEASE-p7 releng/15.1-n283696-bb03631fe3b7 GENERIC amd64
+Id Refs Address                Size Name
+ 1   43 0xffffffff80200000  23520f8 kernel
+ 2    1 0xffffffff82c18000     3220 intpm.ko
+ 3    1 0xffffffff82c1c000     2178 smbus.ko
+ 5    1 0xffffffff82c23000     8810 if_bridge.ko
+ 6    1 0xffffffff82c2c000     6120 bridgestp.ko
+ 7    1 0xffffffff82c33000     539c if_epair.ko
+ 8    1 0xffffffff82c39000     22c8 dtraceall.ko
+ 9   12 0xffffffff82c3c000    1c290 opensolaris.ko
+10   11 0xffffffff82c59000    3ebe0 dtrace.ko
+11    1 0xffffffff82c98000     21c8 dtaudit.ko
+12    1 0xffffffff82c9b000     21cc dtmalloc.ko
+13    1 0xffffffff82c9e000     2cd8 dtnfscl.ko
+14    1 0xffffffff82ca1000     3295 fbt.ko
+15    1 0xffffffff82ca5000     33c0 kinst.ko
+16    1 0xffffffff82cab000    2c5d4 fasttrap.ko
+17    1 0xffffffff82cd8000     22b0 sdt.ko
+18    1 0xffffffff82cdb000     91cc systrace.ko
+19    1 0xffffffff82ce5000     91cc systrace_freebsd32.ko
+20    1 0xffffffff82cef000     22c4 profile.ko
+21    1 0xffffffff82cf2000     5c00 aod.ko
+23    1 0xffffffff82d02000     4b40 nullfs.ko
+host emu_kind=0
+kern.securelevel: -1
+kern.disks: cd0 vtbd1 vtbd0
+   JID  IP Address      Hostname                      Path
+0
+device           r/i         w/i         kr/i         kw/i qlen   tsvc_t/i      sb/i  
+vtbd1       214551.0     25126.0     108315.5      12563.0    0       13.9      13.9 

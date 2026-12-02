@@ -1,0 +1,49 @@
+# command (in test/rep of the output directory): python3 agg.py freebsd
+# made: 2026-12-02T22:14:57Z
+freebsd: 10 repetitions
+  ssh.exec.0                         min 12, median 12.0, max 13   [12, 12, 12, 13, 12, 13, 12, 12, 12, 12]
+  ssh.exec.1                         min 12, median 12.0, max 13   [12, 12, 12, 13, 12, 13, 12, 12, 12, 12]
+  ssh.exec.2                         min 12, median 12.0, max 13   [12, 12, 12, 13, 12, 13, 12, 12, 12, 12]
+  ssh.exec_match_audit               min 12, median 12.0, max 13   [12, 12, 12, 13, 12, 13, 12, 12, 12, 12]
+  ssh.exec_match_dtrace              min 12, median 12.0, max 13   [12, 12, 12, 13, 12, 13, 12, 12, 12, 12]
+  ssh.open.0                         min 260, median 260.0, max 265   [260, 260, 260, 265, 260, 265, 260, 260, 260, 260]
+  ssh.open.1                         min 260, median 260.0, max 265   [260, 260, 260, 265, 260, 265, 260, 260, 260, 260]
+  ssh.open.2                         min 260, median 260.0, max 265   [260, 260, 260, 265, 260, 265, 260, 260, 260, 260]
+  ssh.open_ok.0                      min 199, median 199.0, max 203   [199, 199, 199, 203, 199, 203, 199, 199, 199, 199]
+  ssh.open_ok.1                      min 199, median 199.0, max 203   [199, 199, 199, 203, 199, 203, 199, 199, 199, 199]
+  ssh.open_ok.2                      min 199, median 199.0, max 203   [199, 199, 199, 203, 199, 203, 199, 199, 199, 199]
+  ssh.open_match_audit               min 260, median 260.0, max 265   [260, 260, 260, 265, 260, 265, 260, 260, 260, 260]
+  ssh.open_match_dtrace              min 260, median 260.0, max 265   [260, 260, 260, 265, 260, 265, 260, 260, 260, 260]
+  ssh.exec_failed.0                  1 (all runs)
+  ssh.exec_failed.1                  1 (all runs)
+  ssh.exec_failed_match              1 (all runs)
+  ssh.module_lines                   min 457, median 474.0, max 495   [459, 457, 475, 480, 471, 495, 476, 483, 464, 473]
+  ssh.module_labelled                min 402, median 419.0, max 440   [404, 402, 420, 425, 416, 440, 421, 428, 409, 418]
+  ssh.audit_records                  min 510, median 510.0, max 517   [510, 510, 510, 517, 510, 517, 510, 510, 510, 510]
+  ssh.audit_intruder                 0 (all runs)
+  ssh.audit_subject.10.0.2.2         min 510, median 510.0, max 517   [510, 510, 510, 517, 510, 517, 510, 510, 510, 510]
+  service.exec_failed.0              0 (all runs)
+  service.exec_failed.1              0 (all runs)
+  service.exec_failed_match          0 (all runs)
+  service.module_lines               114 (all runs)
+  service.module_labelled            91 (all runs)
+  service.audit_records              155 (all runs)
+  service.audit_intruder             0 (all runs)
+  setaudit.audit_records             min 510, median 517.0, max 517   [517, 510, 510, 517, 510, 517, 510, 517, 517, 517]
+  setaudit.audit_intruder            0 (all runs)
+  setaudit.audit_subject.10.0.2.2    min 510, median 517.0, max 517   [517, 510, 510, 517, 510, 517, 510, 517, 517, 517]
+  setaudit.exec.0                    min 12, median 13.0, max 13   [13, 12, 12, 13, 12, 13, 12, 13, 13, 13]
+  setaudit.exec.1                    min 12, median 13.0, max 13   [13, 12, 12, 13, 12, 13, 12, 13, 13, 13]
+  setaudit.exec_match                min 12, median 13.0, max 13   [13, 12, 12, 13, 12, 13, 12, 13, 13, 13]
+  setaudit.open.0                    min 260, median 265.0, max 265   [265, 260, 260, 265, 260, 265, 260, 265, 265, 265]
+  setaudit.open.1                    min 260, median 265.0, max 265   [265, 260, 260, 265, 260, 265, 260, 265, 265, 265]
+  setaudit.open_match                min 260, median 265.0, max 265   [265, 260, 260, 265, 260, 265, 260, 265, 265, 265]
+  three.module_lines                 min 874, median 888.0, max 901   [874, 883, 888, 882, 888, 889, 888, 891, 901, 888]
+  three.module_marks.0               min 74, median 76.0, max 81   [74, 74, 76, 76, 81, 81, 76, 76, 79, 76]
+  three.module_marks.1               0 (all runs)
+  three.module_marks.2               0 (all runs)
+  three.join_marks.0                 24 (all runs)
+  three.join_marks.1                 0 (all runs)
+  three.join_marks.2                 0 (all runs)
+  three.join_assigned.0              min 76, median 78.0, max 78   [78, 78, 78, 78, 77, 78, 78, 78, 78, 76]
+  three.join_assigned.1              min 79, median 81.0, max 81   [81, 81, 81, 81, 80, 81, 81, 81, 81, 79]

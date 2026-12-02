@@ -1,0 +1,4 @@
+command: /home/user/honey-kld/repo/test/official/run-all-aoi.sh /home/user/honey-kld/test-official/aoi-20261203b
+stage: freebsd
+started: 2026-12-02T21:50:02Z
+user@host: user@prober

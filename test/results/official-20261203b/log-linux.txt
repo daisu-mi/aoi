@@ -1,0 +1,70 @@
+linux/01: /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } ssh exit=0 /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } attack exit=0 /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } multi exit=0 lost: 0 
+linux/02: /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } ssh exit=0 /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } attack exit=0 /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } multi exit=0 lost: 0 
+linux/03: /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } ssh exit=0 /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } attack exit=0 /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } multi exit=0 lost: 0 
+linux/04: /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } ssh exit=0 /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } attack exit=0 /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } multi exit=0 lost: 0 
+linux/05: /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } ssh exit=0 /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } attack exit=0 /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } multi exit=0 lost: 0 
+linux/06: /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } ssh exit=0 /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } attack exit=0 /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } multi exit=0 lost: 0 
+linux/07: /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } ssh exit=0 /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } attack exit=0 /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } multi exit=0 lost: 0 
+linux/08: /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } ssh exit=0 /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } attack exit=0 /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } multi exit=0 lost: 0 
+linux/09: /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } ssh exit=0 /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } attack exit=0 /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } multi exit=0 lost: 0 
+linux/10: /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } ssh exit=0 /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } attack exit=0 /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } /@ename[tid] != 0/ { 	if ((int32)retval < 0) { 		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d
+", nsecs, ntop(@addr[pid]), @port[pid], 		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval); 	} } multi exit=0 lost: 0 

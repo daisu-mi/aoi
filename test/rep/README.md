@@ -1,5 +1,14 @@
 # Repeated runs
 
+The records the article is written from are in
+[`../results/official-20261203b`](../results/official-20261203b), made with
+`../official/run-all-aoi.sh`. The records packed in this directory
+(`freebsd.tar.xz`, `linux.tar.xz`, `freebsd-first-series.tar.xz`) and the
+`results-*.txt` beside them are those of the earlier series of November
+2026. They were made before the recorders wrote executions that fail and
+before the login scene had its attempt to execute a file that is not
+executable. The scripts here run on both.
+
 Every scene of the report was run ten times. This directory holds the scripts
 and the raw records.
 

@@ -1,0 +1,4 @@
+command: /home/user/honey-kld/repo/test/official/run-all-aoi.sh /home/user/honey-kld/test-official/aoi-20261203b
+stage: analysis-linux
+started: 2026-12-02T22:15:01Z
+user@host: user@prober

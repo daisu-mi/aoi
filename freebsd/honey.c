@@ -14,6 +14,9 @@
  *
  *   exec  MAC framework hook (mpo_vnode_check_exec).  The argument list is
  *         already in the kernel at that point.
+ *         An exec that fails is recorded by a wrapper around the execve
+ *         system call, as "exec-failed" with the error number; the MAC
+ *         hook is not reached when the file is not found.
  *   open  wrappers around the open and openat system calls.  A MAC hook
  *         sees only the vnode, and the kernel cannot always turn a vnode
  *         back into a name: every open with O_CREAT purges the name cache
@@ -114,7 +117,7 @@
 #define	HONEY_QMAX	8192	/* records waiting; beyond this we drop */
 
 enum honey_kind { HONEY_OPEN, HONEY_EXEC, HONEY_SIGNAL, HONEY_TTYIN,
-    HONEY_TTYOUT, HONEY_READ, HONEY_WRITE };
+    HONEY_TTYOUT, HONEY_READ, HONEY_WRITE, HONEY_EXECFAIL };
 
 /*
  * The two ends of the connection a process is serving: u is the remote
@@ -812,6 +815,7 @@ honey_tty_detach_all(void)
  */
 static sy_call_t *honey_orig_open;
 static sy_call_t *honey_orig_openat;
+static sy_call_t *honey_orig_execve;
 static volatile u_int honey_inflight;	/* threads inside our wrappers */
 
 static void
@@ -878,13 +882,60 @@ honey_sys_openat(struct thread *td, void *v)
 	return (error);
 }
 
+/*
+ * An exec that failed.  The MAC hook above sees an exec only once the file
+ * has been found, and does not see how the call ends.  The 2001 code logged
+ * failed execs as a kind of their own; this does the same.  The path is as
+ * the caller gave it.  On success the call does not come back with 0 but
+ * with EJUSTRETURN, and the address space is another one by then.
+ */
+static void
+honey_record_execfail(struct thread *td, const char *upath, int error)
+{
+	struct honey_rec *r;
+	struct pwd *pwd;
+	char *p;
+
+	if ((r = honey_rec_new(HONEY_EXECFAIL, td->td_ucred)) == NULL)
+		return;
+	r->error = error;
+	if (copyinstr(upath, r->text, sizeof(r->text), NULL) != 0)
+		strlcpy(r->text, "?", sizeof(r->text));
+	for (p = r->text; *p != '\0'; p++)
+		if (*p == '\n' || *p == '\r')
+			*p = ' ';
+	if (r->text[0] != '/') {
+		pwd = pwd_hold(td);
+		r->dvp = pwd->pwd_cdir;
+		vref(r->dvp);
+		pwd_drop(pwd);
+	}
+	honey_rec_queue(r);
+}
+
+static int
+honey_sys_execve(struct thread *td, void *v)
+{
+	struct execve_args *uap = v;
+	int error;
+
+	atomic_add_int(&honey_inflight, 1);
+	error = honey_orig_execve(td, v);
+	if (error != 0 && error != EJUSTRETURN && error != ERESTART)
+		honey_record_execfail(td, uap->fname, error);
+	atomic_subtract_int(&honey_inflight, 1);
+	return (error);
+}
+
 static void
 honey_syscalls_hook(void)
 {
 	honey_orig_open = sysent[SYS_open].sy_call;
 	honey_orig_openat = sysent[SYS_openat].sy_call;
+	honey_orig_execve = sysent[SYS_execve].sy_call;
 	sysent[SYS_open].sy_call = honey_sys_open;
 	sysent[SYS_openat].sy_call = honey_sys_openat;
+	sysent[SYS_execve].sy_call = honey_sys_execve;
 }
 
 /*
@@ -899,11 +950,13 @@ honey_syscalls_unhook(void)
 
 	sysent[SYS_open].sy_call = honey_orig_open;
 	sysent[SYS_openat].sy_call = honey_orig_openat;
+	sysent[SYS_execve].sy_call = honey_orig_execve;
 	for (i = 0; i < 50 && honey_inflight != 0; i++)
 		pause("hnyuhk", hz / 10);
 	if (honey_inflight != 0) {
 		sysent[SYS_open].sy_call = honey_sys_open;
 		sysent[SYS_openat].sy_call = honey_sys_openat;
+		sysent[SYS_execve].sy_call = honey_sys_execve;
 		return (EBUSY);
 	}
 	/* Let a thread that just left the counter finish its return. */
@@ -1116,6 +1169,23 @@ honey_format(struct honey_rec *r, char *line)
 		len += snprintf(line + len, HONEY_LINE - len,
 		    "exec,%d,%u,%s,%s | %s", r->pid, r->uid, r->comm,
 		    path != NULL ? path : "?", r->text);
+		break;
+	case HONEY_EXECFAIL:
+		len += snprintf(line + len, HONEY_LINE - len,
+		    "exec-failed,%d,%u,%s,", r->pid, r->uid, r->comm);
+		if (r->text[0] == '/')
+			len += snprintf(line + len, HONEY_LINE - len, "%s",
+			    r->text);
+		else {
+			dir = "?";
+			if (r->dvp != NULL &&
+			    vn_fullpath(r->dvp, &dir, &dfreebuf) != 0)
+				dir = "?";
+			len += snprintf(line + len, HONEY_LINE - len, "%s%s%s",
+			    dir, dir[1] == '\0' ? "" : "/", r->text);
+		}
+		len += snprintf(line + len, HONEY_LINE - len, " errno=%d",
+		    r->error);
 		break;
 	}
 	if (freebuf != NULL)

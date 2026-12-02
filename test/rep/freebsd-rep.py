@@ -27,13 +27,36 @@ def audit(fn, t0, t1):
         s = re.search(r'subject,[^,]*,[^,]*,[^,]*,[^,]*,[^,]*,(\d+),(\d+),(\d+),([^,]*)', l)
         R.append(dict(ev=m.group(1), rest=m.group(9), pid=int(s.group(1)), addr=s.group(4), ok='return,success' in l))
     return R
+# Failed executions.  The module writes "exec-failed,...,PATH errno=N" when execve returns an error.
+# When the failure comes after the check of the MAC Framework (for example EACCES), the module has
+# already written an "exec" line for the same process and path; that line is the attempt, not an
+# execution, and is taken out of the executions here.  Audit gives the outcome in its return token.
+ERR = {1: 'Operation not permitted', 2: 'No such file or directory', 7: 'Argument list too long', 8: 'Exec format error',
+       12: 'Cannot allocate memory', 13: 'Permission denied', 20: 'Not a directory', 21: 'Is a directory', 26: 'Text file busy',
+       62: 'Too many levels of symbolic links', 63: 'File name too long'}     # FreeBSD numbers and the texts praudit prints
 def keys_h(H):
-    O = collections.Counter(); X = collections.Counter()
+    O = collections.Counter(); X = collections.Counter(); last = {}
     for f in H:
         if f[2] in ('open', 'open-failed'):
             O[(int(f[3]), norm(base(re.sub(r' errno=\d+$', '', f[6]).split(' ', 1)[1])), f[2] == 'open')] += 1
-        if f[2] == 'exec': X[(int(f[3]), f[6].split(' | ')[1])] += 1
-    return O, X
+        if f[2] == 'exec': k = (int(f[3]), f[6].split(' | ')[1]); X[k] += 1; last[int(f[3])] = (k, f[6].split(' | ')[0])
+        if f[2] == 'exec-failed':
+            m = re.match(r'(.*) errno=(\d+)$', f[6]); pid = int(f[3])
+            if m and pid in last and last[pid][1] == m.group(1): X[last[pid][0]] -= 1; del last[pid]
+    return O, +X
+def fail_h(H):
+    F = collections.Counter()
+    for f in H:
+        m = re.match(r'(.*) errno=(\d+)$', f[6]) if f[2] == 'exec-failed' else None
+        if m: F[(int(f[3]), m.group(1), ERR.get(int(m.group(2)), 'errno ' + m.group(2)))] += 1
+    return F
+def fail_a(A):
+    F = collections.Counter()
+    for r in A:
+        if r['ev'].startswith('execve') and not r['ok']:
+            p = re.search(r',path,([^,]*)', ',' + r['rest']); e = re.search(r'return,failure : ([^,]*),', r['rest'])
+            F[(r['pid'], p.group(1) if p else '?', e.group(1) if e else '?')] += 1
+    return F
 def keys_d(D):
     O = collections.Counter(); X = collections.Counter()
     for f in D:
@@ -45,7 +68,7 @@ def keys_a(A):
     for r in A:
         if r['ev'].startswith('open'):
             p = re.search(r'path,([^,]*)', r['rest']); O[(r['pid'], norm(base(p.group(1))) if p else '?', r['ok'])] += 1
-        if r['ev'].startswith('execve'):
+        if r['ev'].startswith('execve') and r['ok']:
             a = re.search(r'exec arg,(.*?)(?:,exec env,|,path,)', r['rest']); X[(r['pid'], a.group(1).replace(',', ' ') if a else '?')] += 1
     return O, X
 def n(c): return sum(c.values())
@@ -58,12 +81,13 @@ HO, HX = keys_h(H); DO, DX = keys_d(D); AO, AX = keys_a(A)
 out['ssh'] = dict(exec=[n(HX), n(AX), n(DX)], exec_match_audit=n(HX & AX), exec_match_dtrace=n(HX & DX),
     open=[n(HO), n(AO), n(DO)], open_ok=[sum(v for k, v in c.items() if k[2]) for c in (HO, AO, DO)],
     open_match_audit=n(HO & AO), open_match_dtrace=n(HO & DO),
+    exec_failed=[n(fail_h(H)), n(fail_a(A))], exec_failed_match=n(fail_h(H) & fail_a(A)),
     module_lines=len(H), module_labelled=labelled(H), audit_records=len(A), audit_intruder=sum(r['addr'] == SRC for r in A),
     audit_subject=dict(collections.Counter(r['addr'] for r in A)))
 # a: the vulnerable service
 t0, t1 = map(int, open(d + '/a/interval-vuln.txt').read().split())
 H = honey(d + '/a/honey.log', t0, t1); A = audit(d + '/a/audit.log', t0, t1)
-out['service'] = dict(module_lines=len(H), module_labelled=labelled(H), audit_records=len(A), audit_intruder=sum(r['addr'] == SRC for r in A))
+out['service'] = dict(exec_failed=[n(fail_h(H)), n(fail_a(A))], exec_failed_match=n(fail_h(H) & fail_a(A)), module_lines=len(H), module_labelled=labelled(H), audit_records=len(A), audit_intruder=sum(r['addr'] == SRC for r in A))
 # b: login over ssh, allow.setaudit, no module
 t0, t1 = map(int, open(d + '/b/interval.txt').read().split())
 D = dtrace(d + '/b/dtrace.log', t0, t1); A = audit(d + '/b/audit.log', t0, t1)

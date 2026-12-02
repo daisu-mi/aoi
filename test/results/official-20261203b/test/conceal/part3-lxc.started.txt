@@ -1,0 +1,5 @@
+command: /home/user/honey-kld/repo/test/official/run-conceal-lxc.sh /home/user/honey-kld/test-official/aoi-20261203b
+started: 2026-12-02T22:26:33Z
+user@host: user@prober
+the AoD module was loaded already (srcversion 1982FD7F61DC9E5C7A3FDED); it is left loaded
+finished: 2026-12-02T22:26:53Z

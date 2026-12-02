@@ -41,6 +41,33 @@ tracepoint:sched:sched_process_exec
 	    buf(uptr(curtask->mm->arg_start), curtask->mm->arg_end - curtask->mm->arg_start));
 }
 
+/* exec that failed: the name as the caller gave it, and the error number.
+ * (The exec tracepoint above fires only when the new program has started.)
+ * The entry and the return of the system call functions are used; the name
+ * is the first argument of execve and the second of execveat. */
+kprobe:__x64_sys_execve
+/curtask->nsproxy != 0 && curtask->nsproxy->pid_ns_for_children->ns.inum != 4026531836/
+{
+	@ename[tid] = ((struct pt_regs *)arg0)->di;
+}
+
+kprobe:__x64_sys_execveat
+/curtask->nsproxy != 0 && curtask->nsproxy->pid_ns_for_children->ns.inum != 4026531836/
+{
+	@ename[tid] = ((struct pt_regs *)arg0)->si;
+}
+
+kretprobe:__x64_sys_execve,
+kretprobe:__x64_sys_execveat
+/@ename[tid] != 0/
+{
+	if ((int32)retval < 0) {
+		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d\n", nsecs, ntop(@addr[pid]), @port[pid],
+		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval);
+	}
+	delete(@ename, tid);
+}
+
 kprobe:do_sys_openat2
 /curtask->nsproxy != 0 && curtask->nsproxy->pid_ns_for_children->ns.inum != 4026531836/
 {

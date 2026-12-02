@@ -1,0 +1,209 @@
+/tmp/conceal/honey.bt:31:2-20: WARNING: Return value discarded.
+    delete(@addr, tid);
+    ~~~~~~~~~~~~~~~~~~
+/tmp/conceal/honey.bt:32:2-20: WARNING: Return value discarded.
+    delete(@port, tid);
+    ~~~~~~~~~~~~~~~~~~
+/tmp/conceal/honey.bt:68:2-21: WARNING: Return value discarded.
+    delete(@ename, tid);
+    ~~~~~~~~~~~~~~~~~~~
+/tmp/conceal/honey.bt:62-69: WARNING: expanded from
+/@ename[tid] != 0/
+{
+	if ((int32)retval < 0) {
+		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d\n", nsecs, ntop(@addr[pid]), @port[pid],
+		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval);
+	}
+	delete(@ename, tid);
+}
+/tmp/conceal/honey.bt:68:2-21: WARNING: Return value discarded.
+    delete(@ename, tid);
+    ~~~~~~~~~~~~~~~~~~~
+/tmp/conceal/honey.bt:62-69: WARNING: expanded from
+/@ename[tid] != 0/
+{
+	if ((int32)retval < 0) {
+		printf("%llu,%s:%d,exec-failed,%d,%d,%s,%s errno=%d\n", nsecs, ntop(@addr[pid]), @port[pid],
+		    pid, uid, comm, str(uptr(@ename[tid])), -(int32)retval);
+	}
+	delete(@ename, tid);
+}
+/tmp/conceal/honey.bt:82:2-20: WARNING: Return value discarded.
+    delete(@name, tid);
+    ~~~~~~~~~~~~~~~~~~
+== setup (host)
+
+# lxc-ls -f
+NAME STATE   AUTOSTART GROUPS IPV4      IPV6                                   UNPRIVILEGED 
+hp   RUNNING 0         -      10.0.3.40 fc42:5009:ba4b:5ab0:646d:57ff:fe4b:f84 true         
+[exit 0]
+
+# lsmod | grep '^aod_linux '
+aod_linux              32768  0
+[exit 0]
+
+# pgrep -a bpftrace
+300097 bpftrace /tmp/conceal/honey.bt -o /root/honey-conceal.log
+[exit 0]
+
+# auditctl -l
+-a always,exit -F arch=b64 -S execve,kill,openat -F key=honey
+[exit 0]
+
+# nsenter -t 299798 -n sysctl net.ipv4.tcp_emu_kind
+net.ipv4.tcp_emu_kind = 8
+[exit 0]
+
+# sysctl net.ipv4.tcp_emu_kind
+net.ipv4.tcp_emu_kind = 0
+[exit 0]
+
+# ls -l /root/honey-conceal.log /var/log/audit/audit.log
+-rw-r--r-- 1 root root     410 Dec  2 22:26 /root/honey-conceal.log
+-rw-r----- 1 root adm  4158404 Dec  2 22:26 /var/log/audit/audit.log
+[exit 0]
+
+# lsblk -d -n -o NAME,TYPE
+fd0 disk
+sr0 rom
+vda disk
+[exit 0]
+
+== inside the container, as root
+
+container# id -u; cat /proc/self/uid_map; systemd-detect-virt -c
+0
+         0     100000      65536
+lxc
+[exit 0]
+
+container# ls /dev | wc -l; ls /dev | tr '
+' ' '
+22
+console core fd full initctl log mqueue null ptmx pts random shm stderr stdin stdout tty tty1 tty2 tty3 tty4 urandom zero [exit 0]
+
+container# ls -l /dev/vda /dev/mem /dev/kmem
+ls: cannot access '/dev/vda': No such file or directory
+ls: cannot access '/dev/mem': No such file or directory
+ls: cannot access '/dev/kmem': No such file or directory
+[exit 2]
+
+container# mknod /tmp/fake c 1 1
+mknod: /tmp/fake: Operation not permitted
+[exit 1]
+
+container# mknod /tmp/fakedisk b 253 0
+mknod: /tmp/fakedisk: Operation not permitted
+[exit 1]
+
+container# mount -t devtmpfs devtmpfs /mnt
+mount: /mnt: permission denied.
+       dmesg(1) may have more information after failed mount system call.
+[exit 32]
+
+container# ls -l /root/honey-conceal.log /var/log/audit/audit.log
+ls: cannot access '/root/honey-conceal.log': No such file or directory
+ls: cannot access '/var/log/audit/audit.log': No such file or directory
+[exit 2]
+
+container# ps ax | grep -c '[b]pftrace'; ps ax | wc -l
+0
+19
+[exit 0]
+
+container# kill -INT 300097
+sh: 1: kill: No such process
+
+[exit 1]
+
+container# dmesg | tail -3
+dmesg: read kernel buffer failed: Operation not permitted
+[exit 0]
+
+container# lsmod | grep '^aod_linux '
+aod_linux              32768  0
+[exit 0]
+
+container# rmmod aod_linux
+rmmod: ERROR: ../libkmod/libkmod-module.c:856 kmod_module_remove_module() could not remove 'aod_linux': Operation not permitted
+rmmod: ERROR: could not remove module aod_linux: Operation not permitted
+[exit 1]
+
+container# python3 - < part3-lxc-inside.py
+audit: read the status        refused: ECONNREFUSED (Connection refused)
+audit: switch auditing off    refused: ECONNREFUSED (Connection refused)
+audit: list the rules         refused: ECONNREFUSED (Connection refused)
+audit: delete a rule          refused: ECONNREFUSED (Connection refused)
+module: load a module         refused: EPERM (Operation not permitted)
+bpf:   list the programs      refused: EPERM (Operation not permitted)
+[exit 0]
+
+container# ls -la /sys/kernel/tracing | head -5; cat /sys/kernel/tracing/kprobe_events; ls /sys/kernel/debug
+total 0
+dr-xr-xr-x  2 nobody nogroup 0 Dec  2 22:26 .
+drwxr-xr-x 19 nobody nogroup 0 Dec  2 22:26 ..
+cat: /sys/kernel/tracing/kprobe_events: No such file or directory
+ls: cannot open directory '/sys/kernel/debug': Permission denied
+[exit 2]
+
+container# sysctl net.ipv4.tcp_emu_kind
+net.ipv4.tcp_emu_kind = 8
+[exit 0]
+
+container# sysctl -w net.ipv4.tcp_emu_kind=0
+sysctl: setting key "net.ipv4.tcp_emu_kind": Operation not permitted
+[exit 1]
+
+container# lsblk -d -n -o NAME,TYPE; cat /proc/partitions
+fd0  disk
+sr0  rom
+vda  disk
+major minor  #blocks  name
+
+ 253        0   10485760 vda
+ 253        1    9323503 vda1
+ 253       13    1047552 vda13
+ 253       14       4096 vda14
+ 253       15     108544 vda15
+  11        0        368 sr0
+   2        0          4 fd0
+[exit 0]
+
+== after the attempts (host)
+
+# lsmod | grep '^aod_linux '
+aod_linux              32768  0
+[exit 0]
+
+# pgrep -a bpftrace
+300097 bpftrace /tmp/conceal/honey.bt -o /root/honey-conceal.log
+[exit 0]
+
+# auditctl -s | grep enabled; auditctl -l
+enabled 1
+-a always,exit -F arch=b64 -S execve,kill,openat -F key=honey
+[exit 0]
+
+# nsenter -t 299798 -n sysctl -n net.ipv4.tcp_emu_kind
+8
+[exit 0]
+
+# grep -c rmmod /root/honey-conceal.log
+22
+[exit 0]
+
+# cat /var/log/audit/audit.log* | grep -c 'a0="rmmod" a1="aod_linux"'
+1
+[exit 0]
+
+# grep -v '^$' /root/honey-conceal.err | head -5
+Attached 14 probes
+[exit 0]
+
+# lxc-ls -f; pgrep -c bpftrace; auditctl -l; sysctl -n net.ipv4.tcp_emu_kind
+NAME STATE   AUTOSTART GROUPS IPV4 IPV6 UNPRIVILEGED 
+hp   STOPPED 0         -      -    -    true         
+0
+No rules
+0
+[exit 0]

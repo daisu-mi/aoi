@@ -1,0 +1,115 @@
+# command: /home/user/aod-kld/vm/ssh-target.sh '...' (stage env; read only)
+== date
+2026-12-02T21:49:02Z
+== uname -a
+FreeBSD aod-target 15.1-RELEASE-p7 FreeBSD 15.1-RELEASE-p7 releng/15.1-n283696-bb03631fe3b7 GENERIC amd64
+== freebsd-version -kru
+15.1-RELEASE-p7
+15.1-RELEASE-p7
+15.1-RELEASE-p7
+== hw.ncpu hw.physmem
+hw.ncpu: 8
+hw.physmem: 8549527552
+== uptime
+ 9:49PM  up 7 days, 17:34, 0 users, load averages: 0.17, 0.17, 0.11
+== kldstat
+Id Refs Address                Size Name
+ 1   43 0xffffffff80200000  23520f8 kernel
+ 2    1 0xffffffff82c18000     3220 intpm.ko
+ 3    1 0xffffffff82c1c000     2178 smbus.ko
+ 5    1 0xffffffff82c23000     8810 if_bridge.ko
+ 6    1 0xffffffff82c2c000     6120 bridgestp.ko
+ 7    1 0xffffffff82c33000     539c if_epair.ko
+ 8    1 0xffffffff82c39000     22c8 dtraceall.ko
+ 9   12 0xffffffff82c3c000    1c290 opensolaris.ko
+10   11 0xffffffff82c59000    3ebe0 dtrace.ko
+11    1 0xffffffff82c98000     21c8 dtaudit.ko
+12    1 0xffffffff82c9b000     21cc dtmalloc.ko
+13    1 0xffffffff82c9e000     2cd8 dtnfscl.ko
+14    1 0xffffffff82ca1000     3295 fbt.ko
+15    1 0xffffffff82ca5000     33c0 kinst.ko
+16    1 0xffffffff82cab000    2c5d4 fasttrap.ko
+17    1 0xffffffff82cd8000     22b0 sdt.ko
+18    1 0xffffffff82cdb000     91cc systrace.ko
+19    1 0xffffffff82ce5000     91cc systrace_freebsd32.ko
+20    1 0xffffffff82cef000     22c4 profile.ko
+21    1 0xffffffff82cf2000     5c00 aod.ko
+23    1 0xffffffff82d02000     4b40 nullfs.ko
+== /root/honey (the harness loads /root/honey/honey.ko)
+-rw-r--r--  1 root wheel    61 Nov 22 20:24:41 2026 /root/honey/Makefile
+-rw-r--r--  1 root wheel  2458 Dec  2 21:45:21 2026 /root/honey/freebsd-lib.sh
+-rw-r--r--  1 root wheel 45029 Dec  2 14:08:26 2026 /root/honey/honey.c
+-rw-r--r--  1 root wheel  2168 Dec  2 21:45:21 2026 /root/honey/honey.d
+-rw-r--r--  1 root wheel 55272 Dec  2 14:08:27 2026 /root/honey/honey.ko
+-rwxr-xr-x  1 root wheel   490 Dec  2 14:55:50 2026 /root/honey/honeydump.sh
+-rw-r--r--  1 root wheel   203 Dec  2 21:45:21 2026 /root/honey/vuln.sh
+== /root/aod (read only)
+net.inet.tcp.emu_kind on the host: 0
+== /etc/security
+       8 /etc/security/audit_control
+       1 /etc/security/audit_user
+      20 /etc/security/audit_class
+     719 /etc/security/audit_event
+     748 total
+== /etc/security/audit_control
+dir:/var/audit
+dist:off
+flags:lo,aa
+minfree:5
+naflags:lo,aa
+policy:cnt,argv
+filesz:2M
+expire-after:10M
+== /etc/security/audit_user
+root:lo:no
+== auditd
+auditd is not running.
+total 8
+drwxrwx---  2 auditdistd audit 512 Jun 12 10:30 dist
+drwx------  2 auditdistd wheel 512 Jun 12 10:30 remote
+== jails
+== interfaces
+vtnet0: flags=1008843<UP,BROADCAST,RUNNING,SIMPLEX,MULTICAST,LOWER_UP> metric 0 mtu 1500
+	options=880028<VLAN_MTU,JUMBO_MTU,LINKSTATE,HWSTATS>
+	ether 52:54:00:12:34:56
+	inet 10.0.2.15 netmask 0xffffff00 broadcast 10.0.2.255
+	inet6 fe80::5054:ff:fe12:3456%vtnet0 prefixlen 64 scopeid 0x1
+	inet6 fec0::5054:ff:fe12:3456 prefixlen 64 autoconf pltime 14400 vltime 86400
+	media: Ethernet autoselect (10Gbase-T <full-duplex>)
+	status: active
+	nd6 options=23<PERFORMNUD,ACCEPT_RTADV,AUTO_LINKLOCAL>
+vtnet1: flags=1008843<UP,BROADCAST,RUNNING,SIMPLEX,MULTICAST,LOWER_UP> metric 0 mtu 1500
+	options=ec07bb<RXCSUM,TXCSUM,VLAN_MTU,VLAN_HWTAGGING,JUMBO_MTU,VLAN_HWCSUM,TSO4,TSO6,LRO,VLAN_HWTSO,LINKSTATE,RXCSUM_IPV6,TXCSUM_IPV6,HWSTATS>
+	ether 52:54:00:a0:d0:02
+	inet 10.99.0.2 netmask 0xfffffffc broadcast 10.99.0.3
+	inet6 fe80::5054:ff:fea0:d002%vtnet1 prefixlen 64 scopeid 0x2
+	media: Ethernet autoselect (10Gbase-T <full-duplex>)
+	status: active
+	nd6 options=23<PERFORMNUD,ACCEPT_RTADV,AUTO_LINKLOCAL>
+lo0: flags=1008049<UP,LOOPBACK,RUNNING,MULTICAST,LOWER_UP> metric 0 mtu 16384
+	options=680003<RXCSUM,TXCSUM,LINKSTATE,RXCSUM_IPV6,TXCSUM_IPV6>
+	inet 127.0.0.1 netmask 0xff000000
+	inet6 ::1 prefixlen 128
+	inet6 fe80::1%lo0 prefixlen 64 scopeid 0x3
+	groups: lo
+	nd6 options=21<PERFORMNUD,AUTO_LINKLOCAL>
+== kern.securelevel kern.disks
+kern.securelevel: -1
+kern.disks: cd0 vtbd1 vtbd0
+== kenv (honey)
+== sshd
+OpenSSH_10.0p2, OpenSSL 3.5.9 29 Sep 2026
+== dtrace
+dtrace: Sun D 1.13
+== /etc/rc.conf
+hostname="freebsd"
+firstboot_pkg_upgrade_enable=YES
+growfs_enable=YES
+sshd_enable="YES"
+nuageinit_enable=YES
+dumpdev="AUTO"
+ifconfig_DEFAULT="SYNCDHCP accept_rtadv"
+firstboot_pkg_upgrade_repos="FreeBSD-base"
+# RSA host keys are obsolete and also very slow to generate
+sshd_rsa_enable="NO"
+ifconfig_vtnet1="inet 10.99.0.2/30"

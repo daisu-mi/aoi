@@ -1,0 +1,10 @@
+freebsd/01: tracers running=1 ssh exit=0 tracers left=0 drops=0 attack exit=0 dropped=0 tracers running=1 ssh exit=0 tracers left=0 drops=0 multi exit=0 dropped=0 
+freebsd/02: tracers running=1 ssh exit=0 tracers left=0 drops=0 attack exit=0 dropped=0 tracers running=1 ssh exit=0 tracers left=0 drops=0 multi exit=0 dropped=0 
+freebsd/03: tracers running=1 ssh exit=0 tracers left=0 drops=0 attack exit=0 dropped=0 tracers running=1 ssh exit=0 tracers left=0 drops=0 multi exit=0 dropped=0 
+freebsd/04: tracers running=1 ssh exit=0 tracers left=0 drops=0 attack exit=0 dropped=0 tracers running=1 ssh exit=0 tracers left=0 drops=0 multi exit=0 dropped=0 
+freebsd/05: tracers running=1 ssh exit=0 tracers left=0 drops=0 attack exit=0 dropped=0 tracers running=1 ssh exit=0 tracers left=0 drops=0 multi exit=0 dropped=0 
+freebsd/06: tracers running=1 ssh exit=0 tracers left=0 drops=0 attack exit=0 dropped=0 tracers running=1 ssh exit=0 tracers left=0 drops=0 multi exit=0 dropped=0 
+freebsd/07: tracers running=1 ssh exit=0 tracers left=0 drops=0 attack exit=0 dropped=0 tracers running=1 ssh exit=0 tracers left=0 drops=0 multi exit=0 dropped=0 
+freebsd/08: tracers running=1 ssh exit=0 tracers left=0 drops=0 attack exit=0 dropped=0 tracers running=1 ssh exit=0 tracers left=0 drops=0 multi exit=0 dropped=0 
+freebsd/09: tracers running=1 ssh exit=0 tracers left=0 drops=0 attack exit=0 dropped=0 tracers running=1 ssh exit=0 tracers left=0 drops=0 multi exit=0 dropped=0 
+freebsd/10: tracers running=1 ssh exit=0 tracers left=0 drops=0 attack exit=0 dropped=0 tracers running=1 ssh exit=0 tracers left=0 drops=0 multi exit=0 dropped=0 

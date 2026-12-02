@@ -1,0 +1,30 @@
+# command: /home/user/honey-kld/repo/test/official/run-all-aoi.sh /home/user/honey-kld/test-official/aoi-20261203b (stage env)
+== date
+2026-12-02T21:49:58Z
+Thu Dec  3 06:49:58 AM JST 2026
+== prober
+Linux prober 7.0.0-43-generic #43-Ubuntu SMP PREEMPT_DYNAMIC Fri Oct 23 13:25:25 UTC 2026 x86_64 GNU/Linux
+Python 3.14.4
+OpenSSH_10.2p1 Ubuntu-2ubuntu3.8, OpenSSL 3.5.5 27 Jan 2026
+== repository /home/user/honey-kld/repo
+b6e5337cd90fabc2ac6cf4769db506625a0eb424
+ M freebsd/honey.c
+ M test/lxc/honey.bt
+ M test/lxc/match.py
+ M test/lxc/session.sh
+ M test/rep/extra.py
+ M test/rep/extra2.py
+ M test/rep/freebsd-rep.py
+ M test/rep/freebsd-run.sh
+ M test/rep/linux-rep.py
+?? test/conceal/part3-lxc-inside.py
+?? test/conceal/part3-lxc.sh
+?? test/official/
+== lines of the recorder sources (wc -l)
+ 1675 freebsd/honey.c
+  117 test/lxc/honey.bt
+   83 test/compare/honey.d
+ 1875 total
+== addresses of the test links
+aodtap0          UP             10.99.0.1/30 fe80::8c3f:82ff:fe87:5099/64 
+aodtap3          UP             10.99.0.21/30 fe80::3821:14ff:fe3e:4721/64 

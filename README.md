@@ -86,6 +86,8 @@ Two short scripts record the same events with standard tools only:
 | `test/lxc` | The same scenes in a Linux container, recorded by bpftrace and by auditd |
 | `test/perf` | Cost of recording |
 | `test/rep` | The scenes above repeated ten times each, with the scripts that run and summarise them |
+| `test/official` | The whole measurement as one procedure: `run-all-aoi.sh` (the three scenes ten times on both systems, the analysis, the checks of concealment on FreeBSD) and `run-conceal-lxc.sh` (what root inside the Linux container can reach) |
+| `test/results/official-20261203b` | The records of the measurement of 3 December 2026, made with that procedure. The article is written from these |
 
 `docs/interface-dates.md` lists the source read for each date in the report's table of interfaces.
 

@@ -1,0 +1,43 @@
+# setup, 2026-12-02T22:06:27Z
+-- sudo systemctl start auditd lxcfs lxc-net
+auditd: active
+lxcfs: active
+lxc-net: active
+lxcbr0           DOWN           10.0.3.1/24 fc42:5009:ba4b:5ab0::1/64 
+enabled 1
+failure 1
+pid 292061
+rate_limit 0
+backlog_limit 8192
+lost 0
+backlog 0
+backlog_wait_time 60000
+backlog_wait_time_actual 49734
+loginuid_immutable 0 unlocked
+-- sudo lxc-start -n hp
+exit 0
+-- wait for the address of the container
+waited 1 s
+Name:           hp
+State:          RUNNING
+PID:            292239
+IP:             10.0.3.40
+IP:             fc42:5009:ba4b:5ab0:accc:eaff:fee1:b5ce
+Link:           vethXDzilX
+ TX bytes:      1.06 KiB
+ RX bytes:      1.39 KiB
+ Total bytes:   2.46 KiB
+-- check
+-rw-r--r-- 1 root root 203 Dec  1 10:11 /root/vuln.sh
+/usr/bin/socat
+uid=1001(foo) gid=1001(foo) groups=1001(foo)
+2
+-- service
+exit 0
+-- listening sockets inside the container
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      4096      127.0.0.54:53        0.0.0.0:*          
+LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*          
+LISTEN 0      4096   127.0.0.53%lo:53        0.0.0.0:*          
+LISTEN 0      4096            [::]:22           [::]:*          
+LISTEN 0      5                  *:1524            *:*          

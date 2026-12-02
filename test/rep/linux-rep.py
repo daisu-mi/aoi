@@ -9,9 +9,11 @@ m = R('match.txt'); s = R('summary.txt')
 blocks = re.split(r'\n== ', s)[1:]
 for name, blk in zip(('ssh', 'service'), blocks):
     o = re.search(name + r': opens (\d+) / (\d+), matched[^:]*: (\d+)', m); x = re.search(name + r': execs (\d+) / (\d+), matched[^:]*: (\d+)', m)
+    xf = re.search(name + r': failed execs (\d+) / (\d+), matched[^:]*: (\d+)', m)
     b = re.search(r'bpftrace: コンテナ全体 (\d+) 行、接続元つき (\d+) 行', blk); a = re.search(r'監査: 同じプロセスの記録 (\d+) 件', blk)
     au = re.search(r"持ち主\(auid\) (\{.*?\})\s+接続元 10.0.3.1 が出る件数 (\d+)", blk)
     out[name] = dict(open=[int(o.group(1)), int(o.group(2))], open_match=int(o.group(3)), exec=[int(x.group(1)), int(x.group(2))], exec_match=int(x.group(3)),
+        exec_failed=[int(v) for v in xf.groups()[:2]] if xf else None, exec_failed_match=int(xf.group(3)) if xf else None,
         tracer_lines=int(b.group(1)), tracer_labelled=int(b.group(2)), audit_records=int(a.group(1)), audit_owner=au.group(1), audit_intruder=int(au.group(2)))
 j = R('join.txt'); k = R('marks.txt')
 a = re.search(r'successful accept events: (\d+), with a peer address record: (\d+)', j)

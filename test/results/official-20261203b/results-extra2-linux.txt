@@ -1,0 +1,12 @@
+# command (in test/rep of the output directory): python3 extra2.py linux
+# made: 2026-12-02T22:15:02Z
+linux/01 {"login": {"bpftrace": {"target": "bash", "exec": false}, "n_exec": 26}, "service": {"bpftrace": {"target": "sh", "exec": true, "by_time": "signal-first", "by_line": "signal-first"}, "n_exec": 9}}
+linux/02 {"login": {"bpftrace": {"target": "bash", "exec": false}, "n_exec": 26}, "service": {"bpftrace": {"target": "sh", "exec": true, "by_time": "signal-first", "by_line": "signal-first"}, "n_exec": 9}}
+linux/03 {"login": {"bpftrace": {"target": "bash", "exec": false}, "n_exec": 26}, "service": {"bpftrace": {"target": "sh", "exec": true, "by_time": "signal-first", "by_line": "signal-first"}, "n_exec": 9}}
+linux/04 {"login": {"bpftrace": {"target": "bash", "exec": false}, "n_exec": 26}, "service": {"bpftrace": {"target": "sh", "exec": true, "by_time": "signal-first", "by_line": "signal-first"}, "n_exec": 9}}
+linux/05 {"login": {"bpftrace": {"target": "bash", "exec": false}, "n_exec": 26}, "service": {"bpftrace": {"target": "sh", "exec": true, "by_time": "signal-first", "by_line": "signal-first"}, "n_exec": 9}}
+linux/06 {"login": {"bpftrace": {"target": "bash", "exec": false}, "n_exec": 26}, "service": {"bpftrace": {"target": "sh", "exec": true, "by_time": "signal-first", "by_line": "signal-first"}, "n_exec": 9}}
+linux/07 {"login": {"bpftrace": {"target": "bash", "exec": false}, "n_exec": 26}, "service": {"bpftrace": {"target": "sh", "exec": true, "by_time": "signal-first", "by_line": "signal-first"}, "n_exec": 9}}
+linux/08 {"login": {"bpftrace": {"target": "bash", "exec": false}, "n_exec": 26}, "service": {"bpftrace": {"target": "sh", "exec": true, "by_time": "signal-first", "by_line": "signal-first"}, "n_exec": 9}}
+linux/09 {"login": {"bpftrace": {"target": "bash", "exec": false}, "n_exec": 26}, "service": {"bpftrace": {"target": "sh", "exec": true, "by_time": "signal-first", "by_line": "signal-first"}, "n_exec": 9}}
+linux/10 {"login": {"bpftrace": {"target": "bash", "exec": false}, "n_exec": 26}, "service": {"bpftrace": {"target": "sh", "exec": true, "by_time": "signal-first", "by_line": "signal-first"}, "n_exec": 9}}

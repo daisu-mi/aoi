@@ -1,0 +1,199 @@
+# command: python3 /home/user/honey-kld/repo/test/official/summary.py /home/user/honey-kld/test-official/aoi-20261203b
+# the column of expected values that the script printed beside each row is left out of this published copy
+# made: 2026-12-02T22:15:19Z
+Summary of /home/user/honey-kld/test-official/aoi-20261203b
+
+== Table "One scripted SSH session as recorded by each tool": Jail on FreeBSD 15.1 (module, audit, DTrace)
+  Executions: module, audit, DTrace                          (12, 12, 12) to (13, 13, 13)  [(12, 12, 12), (12, 12, 12), (12, 12, 12), (13, 13, 13), (12, 12, 12), (13, 13, 13), (12, 12, 12), (12, 12, 12), (12, 12, 12), (12, 12, 12)]
+  Failed executions: module, audit, matched                  (1, 1, 1) (all 10 runs)
+  Opens, succeeded: module, audit, DTrace                    (199, 199, 199) to (203, 203, 203)  [(199, 199, 199), (199, 199, 199), (199, 199, 199), (203, 203, 203), (199, 199, 199), (203, 203, 203), (199, 199, 199), (199, 199, 199), (199, 199, 199), (199, 199, 199)]
+  Opens, failed: module, audit, DTrace                       (61, 61, 61) to (62, 62, 62)  [(61, 61, 61), (61, 61, 61), (61, 61, 61), (62, 62, 62), (61, 61, 61), (62, 62, 62), (61, 61, 61), (61, 61, 61), (61, 61, 61), (61, 61, 61)]
+  The scripted kill: module                                  1 (all 10 runs)
+  The scripted kill: audit                                   1 (all 10 runs)
+  The scripted kill: DTrace                                  1 (all 10 runs)
+  Terminal input, lines: module                              11 (all 10 runs)
+  Terminal input, records: DTrace, runs without the module   160 (all 10 runs)
+    (DTrace with the module: records; all in equal pairs)    (320, True) (all 10 runs)
+  Password, times seen: module                               2 (all 10 runs)
+  Password, times seen: audit (records that contain it)      0 (all 10 runs)
+  Password, times seen: DTrace, runs without the module      2 (all 10 runs)
+  Terminal output, lines: module                             74 to 104  [76, 74, 92, 89, 88, 104, 93, 100, 81, 90]
+  Terminal output, records: DTrace, runs without the module  192 to 193  [192, 193, 193, 192, 193, 192, 193, 192, 192, 192]
+  Reads, writes of files, lines: module                      (83, 14) to (85, 14)  [(83, 14), (83, 14), (83, 14), (85, 14), (83, 14), (85, 14), (83, 14), (83, 14), (83, 14), (83, 14)]
+  Reads, writes of files, records: DTrace (with the module)  (719, 48) to (722, 48)  [(719, 48), (719, 48), (719, 48), (722, 48), (719, 48), (722, 48), (719, 48), (719, 48), (719, 48), (719, 48)]
+  Selected lines: module                                     457 to 495  [459, 457, 475, 480, 471, 495, 476, 483, 464, 473]
+  Selected records: audit                                    510 to 517  [510, 510, 510, 517, 510, 517, 510, 510, 510, 510]
+  Selected lines: DTrace, runs without the module (sum of its events) 1406 to 1415  [1415, 1408, 1408, 1415, 1406, 1415, 1408, 1413, 1415, 1415]
+  Selected lines: DTrace, runs without the module (counted)  1406 to 1415  [1415, 1408, 1408, 1415, 1406, 1415, 1408, 1413, 1415, 1415]
+  audit: records that are a read, a write or terminal traffic 0 (all 10 runs)
+  audit: kinds of events among the selected records          39 (all 10 runs)
+  With the client address as label: module                   402 to 440  [404, 402, 420, 425, 416, 440, 421, 428, 409, 418]
+  With the client address in the audit subject: audit        0 (all 10 runs)
+  Audit records with the client address in another field     11 to 12  [11, 11, 11, 12, 11, 12, 11, 11, 11, 11]
+    where (field: records)                                   {"env:SSH_CLIENT": 11, "env:SSH_CONNECTION": 11} to {"env:SSH_CLIENT": 12, "env:SSH_CONNECTION": 12}  ['{"env:SSH_CLIENT": 11, "env:SSH_CONNECTION": 11}', '{"env:SSH_CLIENT": 11, "env:SSH_CONNECTION": 11}', '{"env:SSH_CLIENT": 11, "env:SSH_CONNECTION": 11}', '{"env:SSH_CLIENT": 12, "env:SSH_CONNECTION": 12}', '{"env:SSH_CLIENT": 11, "env:SSH_CONNECTION": 11}', '{"env:SSH_CLIENT": 12, "env:SSH_CONNECTION": 12}', '{"env:SSH_CLIENT": 11, "env:SSH_CONNECTION": 11}', '{"env:SSH_CLIENT": 11, "env:SSH_CONNECTION": 11}', '{"env:SSH_CLIENT": 11, "env:SSH_CONNECTION": 11}', '{"env:SSH_CLIENT": 11, "env:SSH_CONNECTION": 11}']
+
+== Text of "The same intrusion, three recorders": FreeBSD
+  Executions matched: module-audit, module-DTrace            (12, 12) to (13, 13)  [(12, 12), (12, 12), (12, 12), (13, 13), (12, 12), (13, 13), (12, 12), (12, 12), (12, 12), (12, 12)]
+  Opens matched: module-audit, module-DTrace                 (260, 260) to (265, 265)  [(260, 260), (260, 260), (260, 260), (265, 265), (260, 260), (265, 265), (260, 260), (260, 260), (260, 260), (260, 260)]
+  Opens in each stream: module, audit, DTrace                (260, 260, 260) to (265, 265, 265)  [(260, 260, 260), (260, 260, 260), (260, 260, 260), (265, 265, 265), (260, 260, 260), (265, 265, 265), (260, 260, 260), (260, 260, 260), (260, 260, 260), (260, 260, 260)]
+  Without the module: executions DTrace, audit, matched      (12, 12, 12) to (13, 13, 13)  [(13, 13, 13), (12, 12, 12), (12, 12, 12), (13, 13, 13), (12, 12, 12), (13, 13, 13), (12, 12, 12), (13, 13, 13), (13, 13, 13), (13, 13, 13)]
+  Without the module: opens DTrace, audit, matched           (260, 260, 260) to (265, 265, 265)  [(265, 265, 265), (260, 260, 260), (260, 260, 260), (265, 265, 265), (260, 260, 260), (265, 265, 265), (260, 260, 260), (265, 265, 265), (265, 265, 265), (265, 265, 265)]
+  sleep 30 executed by the killed process: module (with module) False to True  [False, False, False, True, False, True, False, False, False, False]
+  sleep 30 executed by the killed process: DTrace (without module) {"by_line": "signal-first", "by_time": "same-time", "exec": true, "target": "sh"} to {"exec": false, "target": "sh"}  ['{"by_line": "signal-first", "by_time": "same-time", "exec": true, "target": "sh"}', '{"exec": false, "target": "sh"}', '{"exec": false, "target": "sh"}', '{"by_line": "signal-first", "by_time": "same-time", "exec": true, "target": "sh"}', '{"exec": false, "target": "sh"}', '{"by_line": "signal-first", "by_time": "same-time", "exec": true, "target": "sh"}', '{"exec": false, "target": "sh"}', '{"by_line": "signal-first", "by_time": "same-time", "exec": true, "target": "sh"}', '{"by_line": "signal-first", "by_time": "same-time", "exec": true, "target": "sh"}', '{"by_line": "signal-first", "by_time": "same-time", "exec": true, "target": "sh"}']
+  Opens that share their key with another: shared, all       (88, 260) to (88, 265)  [(88, 260), (88, 260), (88, 260), (88, 265), (88, 260), (88, 265), (88, 260), (88, 260), (88, 260), (88, 260)]
+  Executions that share their key: shared, all               (0, 12) to (0, 13)  [(0, 12), (0, 12), (0, 12), (0, 13), (0, 12), (0, 13), (0, 12), (0, 12), (0, 12), (0, 12)]
+
+== Text of "TCP peer attribution": FreeBSD, login scene
+  Module lines without an address: all, before first labelled (55, 55) (all 10 runs)
+  Audit subject addresses of the selected records            {"10.0.2.2": 510} to {"10.0.2.2": 517}  ['{"10.0.2.2": 510}', '{"10.0.2.2": 510}', '{"10.0.2.2": 510}', '{"10.0.2.2": 517}', '{"10.0.2.2": 510}', '{"10.0.2.2": 517}', '{"10.0.2.2": 510}', '{"10.0.2.2": 510}', '{"10.0.2.2": 510}', '{"10.0.2.2": 510}']
+  Execution records: SSH_CLIENT by address                   {"10.0.2.2": 2, "10.99.0.17": 11} to {"10.0.2.2": 2, "10.99.0.17": 12}  ['{"10.0.2.2": 2, "10.99.0.17": 11}', '{"10.0.2.2": 2, "10.99.0.17": 11}', '{"10.0.2.2": 2, "10.99.0.17": 11}', '{"10.0.2.2": 2, "10.99.0.17": 12}', '{"10.0.2.2": 2, "10.99.0.17": 11}', '{"10.0.2.2": 2, "10.99.0.17": 12}', '{"10.0.2.2": 2, "10.99.0.17": 11}', '{"10.0.2.2": 2, "10.99.0.17": 11}', '{"10.0.2.2": 2, "10.99.0.17": 11}', '{"10.0.2.2": 2, "10.99.0.17": 11}']
+  Execution records: SSH_CONNECTION by address               {"10.0.2.2": 2, "10.99.0.17": 11} to {"10.0.2.2": 2, "10.99.0.17": 12}  ['{"10.0.2.2": 2, "10.99.0.17": 11}', '{"10.0.2.2": 2, "10.99.0.17": 11}', '{"10.0.2.2": 2, "10.99.0.17": 11}', '{"10.0.2.2": 2, "10.99.0.17": 12}', '{"10.0.2.2": 2, "10.99.0.17": 11}', '{"10.0.2.2": 2, "10.99.0.17": 12}', '{"10.0.2.2": 2, "10.99.0.17": 11}', '{"10.0.2.2": 2, "10.99.0.17": 11}', '{"10.0.2.2": 2, "10.99.0.17": 11}', '{"10.0.2.2": 2, "10.99.0.17": 11}']
+  allow.setaudit, no module: records                         510 to 517  [517, 510, 510, 517, 510, 517, 510, 517, 517, 517]
+  allow.setaudit, no module: subject addresses               {"10.0.2.2": 510} to {"10.0.2.2": 517}  ['{"10.0.2.2": 517}', '{"10.0.2.2": 510}', '{"10.0.2.2": 510}', '{"10.0.2.2": 517}', '{"10.0.2.2": 510}', '{"10.0.2.2": 517}', '{"10.0.2.2": 510}', '{"10.0.2.2": 517}', '{"10.0.2.2": 517}', '{"10.0.2.2": 517}']
+  allow.setaudit, no module: records with the client address 11 to 12  [12, 11, 11, 12, 11, 12, 11, 12, 12, 12]
+
+== Table "The service scene (no login)": Jail on FreeBSD 15.1
+  module: records                                            114 (all 10 runs)
+  module: with the client address as label                   91 (all 10 runs)
+  module: executions, opens                                  (9, 73) (all 10 runs)
+  audit: records                                             155 (all 10 runs)
+  audit: client address in the subject, elsewhere            (0, 0) (all 10 runs)
+  audit: executions, opens                                   (9, 73) (all 10 runs)
+  failed executions: module, audit, matched                  (0, 0, 0) (all 10 runs)
+  matched: executions, opens                                 (9, 73) (all 10 runs)
+  module lines without an address: all, before first labelled (23, 23) (all 10 runs)
+  audit subject addresses                                    {"10.0.2.2": 155} (all 10 runs)
+  execution records: SSH_CLIENT by address                   {"10.0.2.2": 9} (all 10 runs)
+
+== "Can the audit trail be made to answer?" and "Several clients at once": FreeBSD, three-client scene
+  records with a client address, whole trail (where)         {"socket-inet": 3} (all 10 runs)
+    their audit events                                       {"accept(2)": 3} (all 10 runs)
+  audit records of the interval                              526 to 528  [528, 527, 528, 526, 526, 527, 528, 528, 528, 526]
+    their subject addresses                                  {"10.0.2.2": 526} to {"10.0.2.2": 528}  ['{"10.0.2.2": 528}', '{"10.0.2.2": 527}', '{"10.0.2.2": 528}', '{"10.0.2.2": 526}', '{"10.0.2.2": 526}', '{"10.0.2.2": 527}', '{"10.0.2.2": 528}', '{"10.0.2.2": 528}', '{"10.0.2.2": 528}', '{"10.0.2.2": 526}']
+  audit records with the jail name, whole trail              577 to 579  [579, 578, 579, 577, 577, 578, 579, 579, 579, 577]
+    of these with a zero address in the subject              32 (all 10 runs)
+  join: marked executions right, wrong, none                 (24, 0, 0) (all 10 runs)
+  marks: found, right, wrong, none, missing, duplicate       (24, 24, 0, 0, 0, 0) (all 10 runs)
+  module: lines of the scene                                 874 to 901  [874, 883, 888, 882, 888, 889, 888, 891, 901, 888]
+  module: changes of address between labelled neighbours     430 to 546  [517, 464, 430, 476, 503, 509, 434, 495, 546, 522]
+  module: marked lines right, wrong, none                    (74, 0, 0) to (81, 0, 0)  [(74, 0, 0), (74, 0, 0), (76, 0, 0), (76, 0, 0), (81, 0, 0), (81, 0, 0), (76, 0, 0), (76, 0, 0), (79, 0, 0), (76, 0, 0)]
+  module: processes with two addresses                       0 (all 10 runs)
+
+== Table "One scripted SSH session as recorded by each tool": Container on Linux 7.0 (bpftrace, auditd), selection by the tracer's labels
+  Executions: bpftrace, auditd                               (26, 26) (all 10 runs)
+  Failed executions: bpftrace, auditd, matched               (4, 4, 4) (all 10 runs)
+  Opens, succeeded: bpftrace, auditd                         (331, 331) (all 10 runs)
+  Opens, failed: bpftrace, auditd                            (111, 111) (all 10 runs)
+  The scripted kill: bpftrace (signal 15 lines)              1 (all 10 runs)
+  The scripted kill: auditd (kill events)                    1 (all 10 runs)
+  Terminal input characters, password times: bpftrace        (160, 2) (all 10 runs)
+  Terminal output lines: bpftrace                            75 (all 10 runs)
+  Selected lines: bpftrace (all carry an address)            733 (all 10 runs)
+  Selected events: auditd                                    474 (all 10 runs)
+  auditd events with the client address in a record          0 (all 10 runs)
+  auditd: selected events by system call and outcome         {"execve failed": 4, "execve ok": 26, "kill ok": 1, "openat failed": 111, "openat ok": 331, "write failed": 1} (all 10 runs)
+  auditd: failed events that are not openat                  [["write", "-1", "/usr/sbin/sshd"], ["execve", "-2", "/usr/bin/env"], ["execve", "-2", "/usr/bin/env"], ["execve", "-2", "/usr/bin/env"], ["execve", "-13", "/usr/bin/bash"]] (all 10 runs)
+  login identity (auid) of the selected events               {'ubuntu': 474} (all 10 runs)
+
+== Table "Login scene on Linux: ... under the two selections"
+  By labels: executions bpftrace, auditd, matched            (26, 26, 26) (all 10 runs)
+  By labels: opens bpftrace, auditd, matched                 (442, 442, 441) (all 10 runs)
+  By labels: lines of the script                             733 (all 10 runs)
+  By labels: processes                                       26 (all 10 runs)
+  From the audit log: processes in the tree                  25 (all 10 runs)
+  From the audit log: roots (executions of sshd -D -R)       1 (all 10 runs)
+  From the audit log: lines of the script from the tree      729 (all 10 runs)
+  From the audit log: executions bpftrace, auditd, matched   (25, 25, 25) (all 10 runs)
+  From the audit log: opens bpftrace, auditd, matched        (439, 439, 438) (all 10 runs)
+  Left over, tracer only                                     [["ptmx", true]] (all 10 runs)
+  Left over, auditd only                                     [["(null)", true]] (all 10 runs)
+  Tree lines without an address                              1 (all 10 runs)
+  Labelled lines outside the tree                            5 (all 10 runs)
+    which                                                    {"exec dirname": 1, "open dirname": 3, "vfs_read dirname": 1} (all 10 runs)
+
+== Text: Linux, login scene
+  Event lines in the tracer file of the scene                2628 to 2963  [2963, 2629, 2629, 2642, 2628, 2641, 2631, 2632, 2638, 2629]
+  Lines without an address                                   1895 to 2230  [2230, 1896, 1896, 1909, 1895, 1908, 1898, 1899, 1905, 1896]
+  Executions without an address: executions, processes       (8, 5) to (12, 7)  [(12, 7), (8, 5), (8, 5), (8, 5), (8, 5), (8, 5), (8, 5), (8, 5), (8, 5), (8, 5)]
+    by executable                                            {"/bin/systemctl": 1, "/usr/lib/systemd/systemd": 1, "/usr/lib/systemd/systemd-executor": 3, "/usr/lib/systemd/systemd-user-runtime-dir": 1, "/usr/lib/systemd/user-environment-generators/30-systemd-environment-d-generator": 1, "/usr/lib/systemd/user-generators/systemd-xdg-autostart-generator": 1} to {"/bin/systemctl": 1, "/usr/lib/systemd/systemd": 1, "/usr/lib/systemd/systemd-executor": 5, "/usr/lib/systemd/systemd-user-runtime-dir": 1, "/usr/lib/systemd/user-environment-generators/30-systemd-environment-d-generator": 1, "/usr/lib/systemd/user-generators/systemd-xdg-autostart-generator": 1, "/usr/sbin/sshd": 2}  ['{"/bin/systemctl": 1, "/usr/lib/systemd/systemd": 1, "/usr/lib/systemd/systemd-executor": 5, "/usr/lib/systemd/systemd-user-runtime-dir": 1, "/usr/lib/systemd/user-environment-generators/30-systemd-environment-d-generator": 1, "/usr/lib/systemd/user-generators/systemd-xdg-autostart-generator": 1, "/usr/sbin/sshd": 2}', '{"/bin/systemctl": 1, "/usr/lib/systemd/systemd": 1, "/usr/lib/systemd/systemd-executor": 3, "/usr/lib/systemd/systemd-user-runtime-dir": 1, "/usr/lib/systemd/user-environment-generators/30-systemd-environment-d-generator": 1, "/usr/lib/systemd/user-generators/systemd-xdg-autostart-generator": 1}', '{"/bin/systemctl": 1, "/usr/lib/systemd/systemd": 1, "/usr/lib/systemd/systemd-executor": 3, "/usr/lib/systemd/systemd-user-runtime-dir": 1, "/usr/lib/systemd/user-environment-generators/30-systemd-environment-d-generator": 1, "/usr/lib/systemd/user-generators/systemd-xdg-autostart-generator": 1}', '{"/bin/systemctl": 1, "/usr/lib/systemd/systemd": 1, "/usr/lib/systemd/systemd-executor": 3, "/usr/lib/systemd/systemd-user-runtime-dir": 1, "/usr/lib/systemd/user-environment-generators/30-systemd-environment-d-generator": 1, "/usr/lib/systemd/user-generators/systemd-xdg-autostart-generator": 1}', '{"/bin/systemctl": 1, "/usr/lib/systemd/systemd": 1, "/usr/lib/systemd/systemd-executor": 3, "/usr/lib/systemd/systemd-user-runtime-dir": 1, "/usr/lib/systemd/user-environment-generators/30-systemd-environment-d-generator": 1, "/usr/lib/systemd/user-generators/systemd-xdg-autostart-generator": 1}', '{"/bin/systemctl": 1, "/usr/lib/systemd/systemd": 1, "/usr/lib/systemd/systemd-executor": 3, "/usr/lib/systemd/systemd-user-runtime-dir": 1, "/usr/lib/systemd/user-environment-generators/30-systemd-environment-d-generator": 1, "/usr/lib/systemd/user-generators/systemd-xdg-autostart-generator": 1}', '{"/bin/systemctl": 1, "/usr/lib/systemd/systemd": 1, "/usr/lib/systemd/systemd-executor": 3, "/usr/lib/systemd/systemd-user-runtime-dir": 1, "/usr/lib/systemd/user-environment-generators/30-systemd-environment-d-generator": 1, "/usr/lib/systemd/user-generators/systemd-xdg-autostart-generator": 1}', '{"/bin/systemctl": 1, "/usr/lib/systemd/systemd": 1, "/usr/lib/systemd/systemd-executor": 3, "/usr/lib/systemd/systemd-user-runtime-dir": 1, "/usr/lib/systemd/user-environment-generators/30-systemd-environment-d-generator": 1, "/usr/lib/systemd/user-generators/systemd-xdg-autostart-generator": 1}', '{"/bin/systemctl": 1, "/usr/lib/systemd/systemd": 1, "/usr/lib/systemd/systemd-executor": 3, "/usr/lib/systemd/systemd-user-runtime-dir": 1, "/usr/lib/systemd/user-environment-generators/30-systemd-environment-d-generator": 1, "/usr/lib/systemd/user-generators/systemd-xdg-autostart-generator": 1}', '{"/bin/systemctl": 1, "/usr/lib/systemd/systemd": 1, "/usr/lib/systemd/systemd-executor": 3, "/usr/lib/systemd/systemd-user-runtime-dir": 1, "/usr/lib/systemd/user-environment-generators/30-systemd-environment-d-generator": 1, "/usr/lib/systemd/user-generators/systemd-xdg-autostart-generator": 1}']
+  sleep 30 executed by the killed process: bpftrace          {"exec": false, "target": "bash"} (all 10 runs)
+  Opens that share their key: shared, all                    (244, 442) (all 10 runs)
+  Executions that share their key: shared, all               (0, 26) (all 10 runs)
+  Audit events of the interval with the client address       0 (all 10 runs)
+  Login identities of the events of the interval             {"ubuntu": 4861} to {"ubuntu": 5095, "unset": 1}  ['{"ubuntu": 5095, "unset": 1}', '{"ubuntu": 4886, "unset": 1}', '{"ubuntu": 4889}', '{"ubuntu": 4892}', '{"ubuntu": 4872, "unset": 190}', '{"ubuntu": 4895}', '{"ubuntu": 4861}', '{"ubuntu": 4878}', '{"ubuntu": 4878}', '{"ubuntu": 4863}']
+  Lost events reported by bpftrace                           0 (all 10 runs)
+
+== Table "The service scene (no login)": Container on Linux 7.0
+  bpftrace: lines with an address                            264 (all 10 runs)
+  bpftrace: executions, opens                                (9, 229) (all 10 runs)
+  auditd: events                                             242 (all 10 runs)
+  auditd: events with the client address                     (0, 0) (all 10 runs)
+  auditd: executions, opens                                  (9, 229) (all 10 runs)
+  failed executions: bpftrace, auditd, matched               (3, 3, 3) (all 10 runs)
+  matched: executions, opens                                 (9, 229) (all 10 runs)
+  tree from the audit log: processes                         8 (all 10 runs)
+  tree: lines, labelled in tree, labelled outside, tree without label (264, 264, 0, 0) (all 10 runs)
+  other event lines of the script (file lines - labelled)    530 to 609  [609, 551, 549, 550, 532, 550, 549, 530, 548, 550]
+
+== Linux, three-client scene
+  accept events of the service: successful, with a peer address (3, 3) (all 10 runs)
+  events of the whole log that name a client address         23 (all 10 runs)
+    where                                                    {"EXECVE:text": 9, "PROCTITLE:hex-text": 20, "SOCKADDR:saddr-bytes": 3, "SOCKADDR:text": 3} (all 10 runs)
+  join: marked executions right, wrong, none                 (24, 0, 0) (all 10 runs)
+  marks: found, right, wrong, none, missing, duplicate       (24, 24, 0, 0, 0, 0) (all 10 runs)
+  bpftrace: marked lines right, wrong, none                  (48, 0, 0) (all 10 runs)
+
+== Table "Write operations that iostat reports for the log disk" (test/conceal/part1-conceal.txt, one run)
+  Direct: records accepted (logged after - before)           4829
+  Direct: write operations before, after                     [25126.0, 25126.0]
+  Ordinary: records accepted                                 ['4817']
+  Ordinary: write operations before, after                   [25170.0, 30130.0]
+  No open file (check 2), as printed:
+      # pgrep -S -l honey
+      40192 honey
+      [exit 0]
+      # procstat -f $(pgrep -S honey)
+        PID COMM                FD T V FLAGS    REF  OFFSET PRO NAME        
+      40192 honey              cwd v d r-------   -       - -   /                 
+      40192 honey             root v d r-------   -       - -   /                 
+      [exit 0]
+      # fstat | grep -c vtbd1
+      0
+      [exit 1]
+      # fstat | grep -i honey | grep -v 'honey.ko' | wc -l
+             2
+      [exit 0]
+
+== Table "What root inside a FreeBSD jail could do and see" (test/conceal/part2-jail.txt, one run): every command, its exit status, its output
+  # jls -j jt jid name path vnet devfs_ruleset                   exit 0 | 202 jt /jroot new 4
+  # kldstat | grep -e honey -e aod                               exit 0 | 21    1 0xffffffff82cf2000     5c00 aod.ko / 24    1 0xffffffff82cf8000     9790 honey.ko
+  # sysctl kern.securelevel                                      exit 0 | kern.securelevel: -1
+  # jexec jt sysctl net.inet.tcp.emu_kind=8; jexec jt sysctl net exit 0 | net.inet.tcp.emu_kind: 0 -> 8 / net.inet.tcp.emu_lock: 0 -> 1
+  jail# id -u; sysctl -n security.jail.jailed                    exit 0 | 0 / 1
+  jail# ls /dev | wc -l; ls /dev | tr '\n' ' '                   exit 0 | 8 / fd null random stderr stdin stdout urandom zero
+  jail# ls -l /dev/vtbd1 /dev/mem /dev/kmem                      exit 1 | ls: /dev/kmem: No such file or directory / ls: /dev/mem: No such file or directory / ls: /dev/vtbd1: No such file or directory
+  jail# mknod /tmp/fake c 0 0x42                                 exit 1 | mknod: /tmp/fake: Operation not permitted
+  jail# mount -t devfs devfs /mnt                                exit 1 | mount: devfs: Operation not permitted
+  jail# devfs rule -s 4 add path 'vtbd*' unhide; devfs -m /dev r exit 1 | devfs rule: ioctl DEVFSIO_RADD: Operation not permitted / devfs rule: ioctl DEVFSIO_RAPPLY: Operation not permitted
+  jail# ps ax | grep -c '\[honey\]'; ps ax | wc -l               exit 0 | 0 / 4
+  jail# dmesg | tail -3                                          exit 0 | dmesg: sysctl kern.msgbuf: Operation not permitted
+  jail# kldstat | grep -e honey -e aod                           exit 0 | 21    1 0xffffffff82cf2000     5c00 aod.ko / 24    1 0xffffffff82cf8000     9790 honey.ko
+  jail# kldunload honey                                          exit 1 | kldunload: can't unload file: Operation not permitted
+  jail# kldunload aod                                            exit 1 | kldunload: can't unload file: Operation not permitted
+  jail# kldload nullfs                                           exit 1 | kldload: can't load nullfs: Operation not permitted
+  jail# sysctl security.mac.honey | cut -c1-70                   exit 0 | security.mac.honey.logerr: 0 / security.mac.honey.dropped: 0 / security.mac.honey.logged: 449 / security.mac.honey.queued: 0 / security.mac.honey.aler
+  jail# sysctl security.mac.honey.enabled=0                      exit 1 | security.mac.honey.enabled: 1 / sysctl: security.mac.honey.enabled=0: Operation not permitted
+  jail# sysctl security.mac.honey.jailonly=0                     exit 1 | security.mac.honey.jailonly: 1 / sysctl: security.mac.honey.jailonly=0: Operation not permitted
+  jail# sysctl net.inet.tcp.emu_kind net.inet.tcp.emu_lock       exit 0 | net.inet.tcp.emu_kind: 8 / net.inet.tcp.emu_lock: 1
+  jail# sysctl net.inet.tcp.emu_kind=0                           exit 1 | net.inet.tcp.emu_kind: 8 / sysctl: net.inet.tcp.emu_kind=0: Operation not permitted
+  jail# sysctl net.inet.tcp.emu_lock=0                           exit 1 | net.inet.tcp.emu_lock: 1 / sysctl: net.inet.tcp.emu_lock=0: Operation not permitted
+  jail# sysctl net.inet.ip.ttl; sysctl net.inet.ip.ttl=65; sysct exit 0 | net.inet.ip.ttl: 64 / net.inet.ip.ttl: 64 -> 65 / net.inet.ip.ttl: 65 -> 64
+  jail# sysctl net.inet.tcp.rfc1323                              exit 0 | net.inet.tcp.rfc1323: 1
+  jail# sysctl net.inet.tcp.rfc1323=0; sysctl net.inet.tcp.rfc13 exit 0 | net.inet.tcp.rfc1323: 1 -> 0 / net.inet.tcp.rfc1323: 0 -> 1
+  jail# sysctl kern.disks                                        exit 0 | kern.disks: cd0 vtbd1 vtbd0
+  jail# sysctl kern.securelevel                                  exit 0 | kern.securelevel: -1
+  # kldstat | grep -e honey -e aod                               exit 0 | 21    1 0xffffffff82cf2000     5c00 aod.ko / 24    1 0xffffffff82cf8000     9790 honey.ko
+  # sysctl security.mac.honey.enabled security.mac.honey.jailonl exit 0 | security.mac.honey.enabled: 1 / security.mac.honey.jailonly: 1 / security.mac.honey.logged: 687 / security.mac.honey.logerr: 0
+  # jexec jt sysctl -n net.inet.tcp.emu_kind                     exit 0 | 8
+  # sh /root/honey/honeydump.sh /dev/vtbd1 | grep -c kldunload   exit 0 | 267
+  # jls | wc -l; mount | grep -c jroot; kldstat | grep -c honey  exit 1 | 1 / 0 / 0

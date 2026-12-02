@@ -1,0 +1,39 @@
+# before the repetitions
+8: aodtap0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    link/ether 8e:3f:82:87:50:99 brd ff:ff:ff:ff:ff:ff
+    inet 10.99.0.1/30 scope global aodtap0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::8c3f:82ff:fe87:5099/64 scope link proto kernel_ll 
+       valid_lft forever preferred_lft forever
+Wed Dec  2 21:49:06 UTC 2026
+Id Refs Address                Size Name
+ 1   43 0xffffffff80200000  23520f8 kernel
+ 2    1 0xffffffff82c18000     3220 intpm.ko
+ 3    1 0xffffffff82c1c000     2178 smbus.ko
+ 5    1 0xffffffff82c23000     8810 if_bridge.ko
+ 6    1 0xffffffff82c2c000     6120 bridgestp.ko
+ 7    1 0xffffffff82c33000     539c if_epair.ko
+ 8    1 0xffffffff82c39000     22c8 dtraceall.ko
+ 9   12 0xffffffff82c3c000    1c290 opensolaris.ko
+10   11 0xffffffff82c59000    3ebe0 dtrace.ko
+11    1 0xffffffff82c98000     21c8 dtaudit.ko
+12    1 0xffffffff82c9b000     21cc dtmalloc.ko
+13    1 0xffffffff82c9e000     2cd8 dtnfscl.ko
+14    1 0xffffffff82ca1000     3295 fbt.ko
+15    1 0xffffffff82ca5000     33c0 kinst.ko
+16    1 0xffffffff82cab000    2c5d4 fasttrap.ko
+17    1 0xffffffff82cd8000     22b0 sdt.ko
+18    1 0xffffffff82cdb000     91cc systrace.ko
+19    1 0xffffffff82ce5000     91cc systrace_freebsd32.ko
+20    1 0xffffffff82cef000     22c4 profile.ko
+21    1 0xffffffff82cf2000     5c00 aod.ko
+23    1 0xffffffff82d02000     4b40 nullfs.ko
+net.inet.tcp.emu_kind: 0
+vtnet1: flags=1008843<UP,BROADCAST,RUNNING,SIMPLEX,MULTICAST,LOWER_UP> metric 0 mtu 1500
+	options=ec07bb<RXCSUM,TXCSUM,VLAN_MTU,VLAN_HWTAGGING,JUMBO_MTU,VLAN_HWCSUM,TSO4,TSO6,LRO,VLAN_HWTSO,LINKSTATE,RXCSUM_IPV6,TXCSUM_IPV6,HWSTATS>
+	ether 52:54:00:a0:d0:02
+	inet 10.99.0.2 netmask 0xfffffffc broadcast 10.99.0.3
+	inet6 fe80::5054:ff:fea0:d002%vtnet1 prefixlen 64 scopeid 0x2
+	media: Ethernet autoselect (10Gbase-T <full-duplex>)
+	status: active
+	nd6 options=23<PERFORMNUD,ACCEPT_RTADV,AUTO_LINKLOCAL>
